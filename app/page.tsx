@@ -268,7 +268,7 @@ export default function HomePage() {
         <div
           className="pointer-events-none absolute inset-0"
           aria-hidden="true"
-          style={{ background: "radial-gradient(65% 70% at 50% 0%, rgba(255,17,152,0.12) 0%, transparent 65%)" }}
+          style={{ background: "none" }}
         />
         <div className="relative mx-auto w-full max-w-7xl px-6 lg:px-20">
           <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b led-rule-dark pb-6">
@@ -471,7 +471,7 @@ export default function HomePage() {
 
       {/* ═══ 8 · THE SHIFT / GOOGLE ZERO (dark editorial) ═══ */}
       <section className="relative overflow-hidden bg-beast-black py-16 text-white lg:py-24">
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: "radial-gradient(ellipse 55% 55% at 50% 45%, rgba(255,17,152,0.10) 0%, transparent 70%)" }} />
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: "none" }} />
         <span className="led-cross text-white/20" style={{ top: 40, left: 40 }} aria-hidden="true" />
         <span className="led-cross text-white/20" style={{ bottom: 40, right: 40 }} aria-hidden="true" />
         <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-20">

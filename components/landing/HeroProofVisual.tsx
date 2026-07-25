@@ -50,7 +50,7 @@ export default function HeroProofVisual({ proof }: { proof: Stat[] }) {
 
       {/* Pink accent card — second stat */}
       <div className="absolute bottom-6 right-0 w-44 sm:bottom-8 sm:w-52">
-        <div className="led-float-b rounded-2xl bg-beast-pink p-5 shadow-[0_24px_60px_rgba(255,17,152,0.30)] sm:p-6">
+        <div className="led-float-b rounded-2xl bg-beast-pink p-5 shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:p-6">
           <p className="led-label text-white/70">{secondary.label}</p>
           <p className="mt-3 font-display text-4xl font-black leading-none text-white sm:text-5xl">
             {formatStat(secondary)}

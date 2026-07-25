@@ -105,7 +105,7 @@ export default function ProofReel() {
                 <div
                   className="pointer-events-none absolute inset-0"
                   aria-hidden="true"
-                  style={{ background: "radial-gradient(90% 90% at 100% 0%, rgba(255,17,152,0.14) 0%, transparent 60%)" }}
+                  style={{ background: "none" }}
                 />
                 <p className="led-label relative text-beast-pink">{it.cap}</p>
                 <div className="relative grid grid-cols-2 gap-4">

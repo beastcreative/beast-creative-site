@@ -67,7 +67,7 @@ export default function HeroProof() {
 
         {/* pink accent card */}
         <div className="led-depth-2 absolute bottom-8 right-0 w-52">
-          <div className="led-float-b rounded-2xl bg-beast-pink p-6 shadow-[0_24px_60px_rgba(255,17,152,0.30)]">
+          <div className="led-float-b rounded-2xl bg-beast-pink p-6 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
             <p className="led-label text-white/70">Emails collected</p>
             <p className="mt-3 font-display text-5xl font-black leading-none text-white">36,581</p>
             <p className="mt-2 text-xs font-medium text-white/85">on a $6,000 budget</p>
