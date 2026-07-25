@@ -22,6 +22,7 @@ export function organizationSchema() {
       "https://www.tiktok.com/@beastcreativeagency",
       "https://www.trustpilot.com/review/beastcreativeagency.com",
       "https://www.designrush.com/agency/profile/beast-creative-agency",
+      "https://clutch.co/profile/beast-creative-agency",
     ],
     foundingDate: "2020",
     areaServed: "United States",

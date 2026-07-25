@@ -52,9 +52,8 @@ const DEFAULT_BADGES: ReviewBadge[] = [
   {
     name: "Clutch",
     logo: "clutch",
-    href: "#",
+    href: "https://clutch.co/profile/beast-creative-agency",
     alt: "View our Clutch agency profile",
-    comingSoon: true,
   },
   {
     name: "Trustpilot",
