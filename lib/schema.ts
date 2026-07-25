@@ -21,6 +21,7 @@ export function organizationSchema() {
       "https://www.linkedin.com/company/beast-creative-agency",
       "https://www.tiktok.com/@beastcreativeagency",
       "https://www.trustpilot.com/review/beastcreativeagency.com",
+      "https://www.designrush.com/agency/profile/beast-creative-agency",
     ],
     foundingDate: "2020",
     areaServed: "United States",
