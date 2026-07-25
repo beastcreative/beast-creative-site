@@ -276,7 +276,7 @@ export default function HomePage() {
               <Label dark>The Receipts</Label>
               <h2 className="mt-4 font-display text-5xl font-bold uppercase leading-[0.9] tracking-tight lg:text-6xl">
                 Real Numbers.{" "}
-                <span className="text-beast-yellow">Named Clients.</span>
+                <span className="text-white">Named Clients.</span>
               </h2>
             </div>
             <p className="led-label text-white/40">No projections · No anonymous case studies</p>

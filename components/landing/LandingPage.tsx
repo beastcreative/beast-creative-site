@@ -101,8 +101,8 @@ export default function LandingPage({ data }: { data: LandingData }) {
           </Reveal>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border led-rule-dark bg-white/[0.07] lg:grid-cols-4">
             {data.proof.map((s, i) => (
-              <Reveal key={i} delay={i * 70} className="relative bg-beast-black px-6 py-9 lg:py-11">
-                <span className="led-label absolute right-4 top-4 text-white/25">[0{i + 1}]</span>
+              <Reveal key={i} delay={i * 70} className="group relative bg-beast-black px-6 py-9 transition-colors duration-300 hover:bg-white/[0.03] lg:py-11">
+                <span className="led-label absolute right-4 top-4 text-white/25 transition-colors duration-300 group-hover:text-beast-pink">[0{i + 1}]</span>
                 <StatCounter
                   value={s.value}
                   prefix={s.prefix}
