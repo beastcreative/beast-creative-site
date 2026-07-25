@@ -33,7 +33,7 @@ export default function AssessmentExperience({ assessmentType }: { assessmentTyp
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
-        style={{ background: "radial-gradient(55% 45% at 85% 10%, rgba(255,17,152,0.07) 0%, transparent 60%), radial-gradient(45% 40% at 5% 90%, rgba(255,255,0,0.10) 0%, transparent 60%)" }}
+        style={{ background: "radial-gradient(45% 40% at 5% 90%, rgba(255,255,0,0.10) 0%, transparent 60%)" }}
       />
       <span className="led-cross text-black/30" style={{ top: 96, left: 24 }} aria-hidden="true" />
       <div className="relative mx-auto w-full max-w-7xl px-6 pt-28 pb-16 lg:px-20 lg:pt-32 lg:pb-24">
@@ -91,7 +91,7 @@ function ResultScreen({ route, bookingUrl, firstName }: Done) {
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
-        style={{ background: "radial-gradient(55% 45% at 85% 8%, rgba(255,17,152,0.08) 0%, transparent 60%), radial-gradient(45% 40% at 8% 92%, rgba(255,255,0,0.12) 0%, transparent 60%)" }}
+        style={{ background: "radial-gradient(45% 40% at 8% 92%, rgba(255,255,0,0.12) 0%, transparent 60%)" }}
       />
       <div className="relative mx-auto w-full max-w-3xl px-6 py-24 text-center">
         <span className="led-label text-beast-pink">Assessment Received</span>

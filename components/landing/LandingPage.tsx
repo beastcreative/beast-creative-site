@@ -55,7 +55,7 @@ export default function LandingPage({ data }: { data: LandingData }) {
           aria-hidden="true"
           style={{
             background:
-              "radial-gradient(60% 50% at 85% 15%, rgba(255,17,152,0.07) 0%, transparent 60%), radial-gradient(50% 45% at 10% 90%, rgba(255,255,0,0.10) 0%, transparent 60%)",
+              "radial-gradient(50% 45% at 10% 90%, rgba(255,255,0,0.10) 0%, transparent 60%)",
           }}
         />
         <span className="led-cross text-black/30" style={{ top: 96, left: 24 }} aria-hidden="true" />
