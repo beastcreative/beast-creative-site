@@ -16,7 +16,7 @@ const caseStudies = [
   { name: "Pioneer",                 href: "/work/pioneer",          stat: "ROAS"    },
 ];
 
-const services = [
+const services: { name: string; href: string; badge?: string }[] = [
   { name: "Web Design & Development", href: "/services/web-design" },
   { name: "AI App & SaaS Development", href: "/services/app-development" },
   { name: "SEO + AEO",               href: "/services/seo-aeo"                                                   },
