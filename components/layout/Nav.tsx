@@ -17,7 +17,7 @@ const caseStudies = [
 ];
 
 const services = [
-  { name: "Web Design & Development", href: "/services/web-design",                      badge: "Most Requested" },
+  { name: "Web Design & Development", href: "/services/web-design" },
   { name: "AI App & SaaS Development", href: "/services/app-development" },
   { name: "SEO + AEO",               href: "/services/seo-aeo"                                                   },
   { name: "Paid Media",              href: "/services/paid-media"                                                },
