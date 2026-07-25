@@ -121,7 +121,7 @@ export default function Nav() {
                 onKeyDown={(e) => { if (e.key === "Escape") setWorkOpen(false); }}
               >
                 <button
-                  className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold transition-colors rounded-full min-h-[44px] focus-visible:outline-2 focus-visible:outline-beast-pink focus-visible:outline-offset-2 ${pathname.startsWith("/work") ? "text-beast-yellow border border-beast-pink" : "text-white/80 hover:text-beast-yellow hover:bg-white/8"}`}
+                  className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold transition-colors rounded-full min-h-[44px] focus-visible:outline-2 focus-visible:outline-beast-pink focus-visible:outline-offset-2 ${pathname.startsWith("/work") ? "text-beast-yellow" : "text-white/80 hover:text-beast-yellow hover:bg-white/8"}`}
                   onClick={() => setWorkOpen(!workOpen)}
                   aria-expanded={workOpen}
                   aria-haspopup="true"
@@ -155,7 +155,7 @@ export default function Nav() {
                 onKeyDown={(e) => { if (e.key === "Escape") setServicesOpen(false); }}
               >
                 <button
-                  className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold transition-colors rounded-full min-h-[44px] focus-visible:outline-2 focus-visible:outline-beast-pink focus-visible:outline-offset-2 ${pathname.startsWith("/services") ? "text-beast-yellow border border-beast-pink" : "text-white/80 hover:text-beast-yellow hover:bg-white/8"}`}
+                  className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold transition-colors rounded-full min-h-[44px] focus-visible:outline-2 focus-visible:outline-beast-pink focus-visible:outline-offset-2 ${pathname.startsWith("/services") ? "text-beast-yellow" : "text-white/80 hover:text-beast-yellow hover:bg-white/8"}`}
                   onClick={() => setServicesOpen(!servicesOpen)}
                   aria-expanded={servicesOpen}
                   aria-haspopup="true"
@@ -194,7 +194,7 @@ export default function Nav() {
                 onKeyDown={(e) => { if (e.key === "Escape") setIndustriesOpen(false); }}
               >
                 <button
-                  className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold transition-colors rounded-full min-h-[44px] focus-visible:outline-2 focus-visible:outline-beast-pink focus-visible:outline-offset-2 ${industriesActive ? "text-beast-yellow border border-beast-pink" : "text-white/80 hover:text-beast-yellow hover:bg-white/8"}`}
+                  className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold transition-colors rounded-full min-h-[44px] focus-visible:outline-2 focus-visible:outline-beast-pink focus-visible:outline-offset-2 ${industriesActive ? "text-beast-yellow" : "text-white/80 hover:text-beast-yellow hover:bg-white/8"}`}
                   onClick={() => setIndustriesOpen(!industriesOpen)}
                   aria-expanded={industriesOpen}
                   aria-haspopup="true"
@@ -225,7 +225,7 @@ export default function Nav() {
                 onKeyDown={(e) => { if (e.key === "Escape") setAboutOpen(false); }}
               >
                 <button
-                  className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold transition-colors rounded-full min-h-[44px] focus-visible:outline-2 focus-visible:outline-beast-pink focus-visible:outline-offset-2 ${(pathname === "/about" || pathname.startsWith("/blog")) ? "text-beast-yellow border border-beast-pink" : "text-white/80 hover:text-beast-yellow hover:bg-white/8"}`}
+                  className={`flex items-center gap-1.5 px-3.5 py-3 text-sm font-semibold transition-colors rounded-full min-h-[44px] focus-visible:outline-2 focus-visible:outline-beast-pink focus-visible:outline-offset-2 ${(pathname === "/about" || pathname.startsWith("/blog")) ? "text-beast-yellow" : "text-white/80 hover:text-beast-yellow hover:bg-white/8"}`}
                   onClick={() => setAboutOpen(!aboutOpen)}
                   aria-expanded={aboutOpen}
                   aria-haspopup="true"
@@ -250,7 +250,7 @@ export default function Nav() {
               <li>
                 <Link
                   href="/contact"
-                  className={`block px-3.5 py-3 text-sm font-semibold transition-colors rounded-full min-h-[44px] flex items-center focus-visible:outline-2 focus-visible:outline-beast-pink focus-visible:outline-offset-2 ${pathname === "/contact" ? "text-beast-yellow border border-beast-pink" : "text-white/80 hover:text-beast-yellow hover:bg-white/8"}`}
+                  className={`block px-3.5 py-3 text-sm font-semibold transition-colors rounded-full min-h-[44px] flex items-center focus-visible:outline-2 focus-visible:outline-beast-pink focus-visible:outline-offset-2 ${pathname === "/contact" ? "text-beast-yellow" : "text-white/80 hover:text-beast-yellow hover:bg-white/8"}`}
                 >
                   Contact
                 </Link>
