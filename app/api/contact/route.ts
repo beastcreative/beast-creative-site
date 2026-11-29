@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { scoreSpam, type SpamVerdict } from "@/lib/spam";
 
 /**
  * Contact / CPG / Get Started lead intake.
@@ -53,7 +54,7 @@ function leadLines(data: Lead): string[] {
   ];
 }
 
-async function sendEmail(data: Lead, page: string): Promise<void> {
+async function sendEmail(data: Lead, page: string, spam: SpamVerdict): Promise<void> {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error("RESEND_API_KEY not set");
   const to = process.env.CONTACT_EMAIL || "hello@beastcreativeagency.com";
@@ -67,8 +68,12 @@ async function sendEmail(data: Lead, page: string): Promise<void> {
       from: "Beast Website <noreply@beastcreativeagency.com>",
       to: [to],
       reply_to: data.email,
-      subject: `New Lead: ${data.name} - ${data.company || data.email}`,
-      text: [...leadLines(data), `page: ${page}`].join("\n"),
+      subject: `${spam.spam ? "[Likely spam] " : ""}New Lead: ${data.name} - ${data.company || data.email}`,
+      text: [
+        ...leadLines(data),
+        `page: ${page}`,
+        `spam score: ${spam.score}${spam.reasons.length ? ` (${spam.reasons.join(", ")})` : ""}`,
+      ].join("\n"),
     }),
     signal: AbortSignal.timeout(10_000),
   });
@@ -117,29 +122,36 @@ export async function POST(request: NextRequest) {
   }
 
   const page = request.headers.get("referer") || "unknown page";
+  const spam = scoreSpam(data);
+
+  // Likely spam still gets emailed (labelled) so a misfire is never lost,
+  // but it stays out of Slack, which is where people actually watch.
   const [email, slack] = await Promise.allSettled([
-    sendEmail(data, page),
-    sendSlack(data, page),
+    sendEmail(data, page, spam),
+    spam.spam ? Promise.reject(new Error("skipped: likely spam")) : sendSlack(data, page),
   ]);
+  const slackSkipped = spam.spam;
 
   const failures = [
     email.status === "rejected" ? `email: ${email.reason}` : null,
-    slack.status === "rejected" ? `slack: ${slack.reason}` : null,
+    slack.status === "rejected" && !slackSkipped ? `slack: ${slack.reason}` : null,
   ].filter(Boolean);
 
   if (failures.length) {
-    // Always visible in Vercel logs. If BOTH channels failed, this log line
+    // Always visible in Vercel logs. If the email failed, this log line
     // carries the lead itself so it can still be recovered by hand.
     console.error(
       JSON.stringify({
         event: "contact_lead_delivery_failure",
         failures,
-        lead: failures.length === 2 ? { ...data, page } : undefined,
+        lead: email.status === "rejected" ? { ...data, page, spam } : undefined,
       })
     );
   }
 
-  if (email.status === "rejected" && slack.status === "rejected") {
+  // A spam-flagged lead whose email failed is logged above and still accepted,
+  // so a bot gets no signal. A real lead with nothing delivered gets an error.
+  if (email.status === "rejected" && (slack.status === "rejected" && !slackSkipped)) {
     return NextResponse.json(
       { error: "We could not send your message. Please text or email us." },
       { status: 502 }
