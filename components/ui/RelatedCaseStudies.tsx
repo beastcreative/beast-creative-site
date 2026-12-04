@@ -75,7 +75,7 @@ const ALL_STUDIES = {
     gradientFrom: "#1a0a14",
     gradientTo: "#10060d",
     glow: "rgba(237,21,100,0.25)",
-    image: "", // add: "/assets/coinline-hero.jpg"
+    image: "/assets/coinline/brand-hero.jpg",
   },
   "pioneer": {
     client: "Pioneer",
@@ -100,6 +100,18 @@ const ALL_STUDIES = {
     gradientTo: "#06110f",
     glow: "rgba(0,247,99,0.22)",
     image: "/assets/teksbuilder-hero.jpg",
+  },
+  "brain-chemistry-labs": {
+    client: "Brain Chemistry Labs",
+    campaign: "Nonprofit Research Website",
+    stat: "141",
+    statLabel: "pages launched",
+    category: "Web Design + SEO",
+    href: "/work/brain-chemistry-labs",
+    gradientFrom: "#0f1211",
+    gradientTo: "#090b0a",
+    glow: "rgba(98,226,124,0.22)",
+    image: "/assets/bcl-home.jpg",
   },
 };
 
