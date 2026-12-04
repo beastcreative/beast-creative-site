@@ -313,7 +313,7 @@ export default function TeksbuilderPage() {
       </section>
 
       {/* RELATED */}
-      <RelatedCaseStudies related={["sweet-sensi", "coinline", "williams-bts"]} />
+      <RelatedCaseStudies related={["brain-chemistry-labs", "sweet-sensi", "coinline"]} />
 
       {/* CTA */}
       <section className="bg-beast-black py-16 text-center">

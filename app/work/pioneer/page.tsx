@@ -211,7 +211,7 @@ export default function PioneerPage() {
         </div>
       </section>
 
-      <RelatedCaseStudies related={["sun-bird", "williams-bts", "sweet-sensi"]} />
+      <RelatedCaseStudies related={["brain-chemistry-labs", "sun-bird", "sweet-sensi"]} />
 
       <section className="bg-beast-black py-16 text-center">
         <div className="max-w-2xl mx-auto px-6">
