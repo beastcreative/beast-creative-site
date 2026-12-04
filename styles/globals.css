@@ -863,12 +863,12 @@ select.form-input option {
   .led-logo-wrap:hover { transform: none; }
 }
 
-/* ── BCL case study: floating phone mockups ───────────────────────────── */
+/* ── Floating, tilted showcase cards (BCL phones, Coinline gallery) ───────────────────────────── */
 /* Each phone idles on its own float; hover/focus straightens and lifts it. */
-.bcl-phone { transform: rotate(var(--tilt, 0deg)); transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1); }
-.bcl-phone:hover, .bcl-phone:focus-within { transform: rotate(0deg) translateY(-10px) scale(1.04); }
-.bcl-phone-float { animation: card-float var(--float-dur, 6s) ease-in-out infinite; animation-delay: var(--float-delay, 0s); }
+.tilt-lift { transform: rotate(var(--tilt, 0deg)); transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1); }
+.tilt-lift:hover, .tilt-lift:focus-within { transform: rotate(0deg) translateY(-10px) scale(1.04); }
+.float-bob { animation: card-float var(--float-dur, 6s) ease-in-out infinite; animation-delay: var(--float-delay, 0s); }
 @media (prefers-reduced-motion: reduce) {
-  .bcl-phone, .bcl-phone:hover { transition: none; transform: rotate(var(--tilt, 0deg)); }
-  .bcl-phone-float { animation: none; }
+  .tilt-lift, .tilt-lift:hover { transition: none; transform: rotate(var(--tilt, 0deg)); }
+  .float-bob { animation: none; }
 }

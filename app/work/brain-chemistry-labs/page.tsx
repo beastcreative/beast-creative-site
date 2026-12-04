@@ -220,8 +220,8 @@ export default function BrainChemistryLabsPage() {
                 <div className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 pt-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
                   {phones.map((p) => (
                     <figure key={p.src} className="w-[62%] shrink-0 snap-center sm:w-auto">
-                      <div className="bcl-phone-float" style={{ "--float-delay": p.delay, "--float-dur": p.dur } as React.CSSProperties}>
-                        <div className="bcl-phone" style={{ "--tilt": p.tilt } as React.CSSProperties}>
+                      <div className="float-bob" style={{ "--float-delay": p.delay, "--float-dur": p.dur } as React.CSSProperties}>
+                        <div className="tilt-lift" style={{ "--tilt": p.tilt } as React.CSSProperties}>
                           <PhoneFrame>
                             <InViewVideo src={p.src} poster={p.poster} label={p.label} className="absolute inset-0 h-full w-full object-cover object-top" />
                           </PhoneFrame>

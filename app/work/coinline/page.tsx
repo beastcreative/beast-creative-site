@@ -7,6 +7,7 @@ import ColorSwatches from "@/components/ui/ColorSwatches";
 import IconButton from "@/components/ui/IconButton";
 import CoinlineHero from "@/components/ui/CoinlineHero";
 import ExpandingFlexCards from "@/components/ui/ExpandingFlexCards";
+import CoinlineGallery from "@/components/work/coinline/CoinlineGallery";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/coinline" },
@@ -311,6 +312,8 @@ export default function CoinlinePage() {
           </div>
         </div>
       </section>
+
+      <CoinlineGallery />
 
       <RelatedCaseStudies related={["brain-chemistry-labs", "sweet-sensi", "sun-bird"]} />
 
