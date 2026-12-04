@@ -67,7 +67,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-body bg-beast-black text-white antialiased overflow-x-hidden">
+      <body className="font-body bg-beast-black text-white antialiased overflow-x-clip">
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
