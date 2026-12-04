@@ -62,7 +62,13 @@ export default function Nav() {
     pathname.startsWith("/ecommerce-marketing-agency") ||
     pathname.startsWith("/b2b-digital-marketing-agency");
 
-  useEffect(() => { setMobileOpen(false); }, [pathname]);
+  // Close the mobile menu when the route changes. Adjusting state during render
+  // (React's recommended pattern) avoids the extra render an effect would cause.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setMobileOpen(false);
+  }
   useEffect(() => {
     if (!mobileOpen) return;
     const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileOpen(false); };
