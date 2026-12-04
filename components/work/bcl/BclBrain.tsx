@@ -77,7 +77,7 @@ export default function BclBrain() {
 
   return (
     <div ref={sectionRef} className="relative h-[260vh] bg-[#0F1211]">
-      <div className="sticky top-0 grid h-svh grid-rows-[44svh_1fr] overflow-hidden lg:grid-cols-2 lg:grid-rows-1">
+      <div className="sticky top-0 grid h-svh grid-rows-[38svh_1fr] overflow-hidden lg:grid-cols-2 lg:grid-rows-1">
         {/* Brain */}
         <div className="relative">
           <canvas
@@ -96,7 +96,7 @@ export default function BclBrain() {
         </div>
 
         {/* Stages */}
-        <div className="flex flex-col justify-center px-6 pb-8 lg:px-0 lg:pr-20 lg:pb-0">
+        <div className="flex flex-col justify-start px-6 pb-6 lg:justify-center lg:px-0 lg:pr-20 lg:pb-0">
           <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
             <span className="font-mono-brand text-[11px] uppercase tracking-[0.14em] text-[#62E27C]">Prevention · Diagnosis · Treatment</span>
             <span className="flex gap-2" aria-hidden="true">
@@ -105,18 +105,18 @@ export default function BclBrain() {
               ))}
             </span>
           </div>
-          <ol className="mt-6 grid lg:mt-8">
+          <ol className="mt-4 grid lg:mt-8">
             {STAGES.map((s, i) => (
               <li
                 key={s.n}
-                className={`col-start-1 row-start-1 flex gap-5 transition-all duration-500 ${i === stage ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
+                className={`col-start-1 row-start-1 flex gap-5 transition-all ${i === stage ? "translate-y-0 opacity-100 duration-500 delay-150" : "pointer-events-none translate-y-3 opacity-0 duration-150"}`}
                 aria-hidden={i !== stage}
               >
                 <span className="font-mono-brand text-sm text-[#62E27C] pt-1">{s.n}</span>
                 <div>
                   <p className="font-mono-brand text-[11px] uppercase tracking-[0.14em] text-white/60">{s.key}</p>
-                  <h3 className="mt-1 font-display text-2xl font-bold text-white lg:text-4xl">{s.title}</h3>
-                  <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-gray-400 lg:text-base">{s.body}</p>
+                  <h3 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl lg:text-4xl">{s.title}</h3>
+                  <p className="mt-3 max-w-[46ch] text-[13px] leading-relaxed text-gray-400 sm:text-sm lg:text-base">{s.body}</p>
                 </div>
               </li>
             ))}

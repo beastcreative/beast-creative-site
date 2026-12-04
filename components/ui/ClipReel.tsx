@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import BrowserFrame from "@/components/ui/BrowserFrame";
+import TiltStage from "@/components/ui/TiltStage";
 
 export interface Clip {
   /** Short tab label, e.g. "Our Story". */
@@ -127,7 +128,7 @@ export default function ClipReel({ clips }: { clips: Clip[] }) {
       </ul>
 
       {/* Browser */}
-      <div className="order-1 lg:order-2">
+      <TiltStage className="order-1 lg:order-2" maxY={7} maxX={5}>
         <BrowserFrame url={cur.url} tone="dark" tabs={tabs}>
           <div className="relative aspect-[1440/900] w-full bg-black">
             {clips.map((c, i) => (
@@ -148,7 +149,7 @@ export default function ClipReel({ clips }: { clips: Clip[] }) {
             ))}
           </div>
         </BrowserFrame>
-      </div>
+      </TiltStage>
     </div>
   );
 }

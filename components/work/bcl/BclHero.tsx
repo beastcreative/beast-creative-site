@@ -6,6 +6,7 @@ import gsap from "gsap";
 import BrowserFrame from "@/components/ui/BrowserFrame";
 import PhoneFrame from "@/components/ui/PhoneFrame";
 import InViewVideo from "@/components/ui/InViewVideo";
+import TiltStage from "@/components/ui/TiltStage";
 
 gsap.registerPlugin(useGSAP);
 
@@ -13,7 +14,6 @@ const TAGS = ["Web Design", "Web Development", "SEO", "AEO", "Brand System", "Co
 
 export default function BclHero() {
   const root = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -28,19 +28,6 @@ export default function BclHero() {
     { scope: root }
   );
 
-  // Gentle 3D lean toward the cursor (desktop pointers only).
-  const onMove = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || !stage.current) return;
-    const r = stage.current.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    stage.current.style.setProperty("--ry", `${x * 8}deg`);
-    stage.current.style.setProperty("--rx", `${-y * 6}deg`);
-  };
-  const onLeave = () => {
-    stage.current?.style.setProperty("--ry", "0deg");
-    stage.current?.style.setProperty("--rx", "0deg");
-  };
 
   return (
     <section ref={root} className="relative overflow-hidden bg-beast-black pt-28 pb-20 lg:pt-36 lg:pb-28">
@@ -64,17 +51,7 @@ export default function BclHero() {
           </p>
         </div>
 
-        <div
-          ref={stage}
-          onPointerMove={onMove}
-          onPointerLeave={onLeave}
-          className="relative pb-10 pl-10 sm:pl-16 lg:pb-14"
-          style={{ perspective: "1400px" }}
-        >
-          <div
-            className="relative transition-transform duration-300 ease-out"
-            style={{ transform: "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))", transformStyle: "preserve-3d" }}
-          >
+        <TiltStage className="relative pb-10 pl-10 sm:pl-16 lg:pb-14">
             <BrowserFrame url="brainchemistrylabs.org" tone="dark" className="bcl-hero-browser">
               <InViewVideo
                 src="/assets/bcl/home.mp4"
@@ -93,8 +70,7 @@ export default function BclHero() {
                 />
               </PhoneFrame>
             </div>
-          </div>
-        </div>
+        </TiltStage>
       </div>
     </section>
   );
