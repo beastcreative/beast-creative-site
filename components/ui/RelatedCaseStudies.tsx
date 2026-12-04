@@ -101,6 +101,18 @@ const ALL_STUDIES = {
     glow: "rgba(0,247,99,0.22)",
     image: "/assets/teksbuilder-hero.jpg",
   },
+  "brain-chemistry-labs": {
+    client: "Brain Chemistry Labs",
+    campaign: "Nonprofit Research Website",
+    stat: "141",
+    statLabel: "pages launched",
+    category: "Web Design + SEO",
+    href: "/work/brain-chemistry-labs",
+    gradientFrom: "#0f1211",
+    gradientTo: "#090b0a",
+    glow: "rgba(98,226,124,0.22)",
+    image: "/assets/bcl-home.jpg",
+  },
 };
 
 type StudyKey = keyof typeof ALL_STUDIES;

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 
 const caseStudies = [
   { name: "TEKSBuilder",             href: "/work/teksbuilder",      stat: "50+ sites" },
+  { name: "Brain Chemistry Labs",    href: "/work/brain-chemistry-labs", stat: "Web + SEO" },
   { name: "Sun-Bird Seasonings",     href: "/work/sun-bird",         stat: "36,581"  },
   { name: "Williams: BTS",           href: "/work/williams-bts",     stat: "22,043"  },
   { name: "Williams: All-Stars",     href: "/work/williams-allstars",stat: "13,660"  },
