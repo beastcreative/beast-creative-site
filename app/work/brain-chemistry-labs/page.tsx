@@ -3,7 +3,7 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import IconButton from "@/components/ui/IconButton";
 import StatCounter from "@/components/ui/StatCounter";
 import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
-import BrowserFrame from "@/components/ui/BrowserFrame";
+import ClipReel, { type Clip } from "@/components/ui/ClipReel";
 import PhoneFrame from "@/components/ui/PhoneFrame";
 import InViewVideo from "@/components/ui/InViewVideo";
 import BclHero from "@/components/work/bcl/BclHero";
@@ -81,6 +81,35 @@ const phones = [
   { src: "/assets/bcl/m-menu.mp4", poster: "/assets/bcl/m-menu-poster.jpg", label: "Opening the Brain Chemistry Labs menu on a phone", caption: "One tap opens every research program.", tilt: "2deg", delay: "0.6s", dur: "7s" },
   { src: "/assets/bcl/m-give.mp4", poster: "/assets/bcl/m-give-poster.jpg", label: "Scrolling the Brain Chemistry Labs Ways to Give page on a phone", caption: "Giving: the audited numbers come first.", tilt: "-2deg", delay: "1.2s", dur: "6.5s" },
 ];
+
+const clips: Clip[] = [
+  {
+    tab: "Our Story",
+    kicker: "/about · Timeline",
+    title: "From Guam to a Blood Test",
+    caption: "Twenty years of discovery you can click through. Each year opens its own chapter, with photos from the lab and the field.",
+    url: "brainchemistrylabs.org/about",
+    src: "/assets/bcl/timeline.mp4",
+    poster: "/assets/bcl/timeline-poster.jpg",
+    label: "Clicking through the Brain Chemistry Labs timeline from 2004 to 2026",
+  },
+  {
+    tab: "Cyanobacteria",
+    kicker: "/research/cyanobacteria · Diagram",
+    title: "Where BMAA Travels",
+    caption: "A diagram that draws itself as you scroll, following the toxin from cyanobacteria up the food chain and into the air.",
+    url: "brainchemistrylabs.org/research/cyanobacteria",
+    src: "/assets/bcl/bmaa.mp4",
+    poster: "/assets/bcl/bmaa-poster.jpg",
+    label: "The Where BMAA Travels diagram drawing itself while scrolling",
+  },
+];
+
+const review =
+  "Beast Creative Agency redesigned the Brain Chemistry Labs website. From the beginning they understood the site's key objective was to earn the trust of donors and their financial advisors. They took our board's feedback regarding site navigation and organization and created a site that feels warm, is user friendly and easy to navigate, and puts our giving options front and center. They also set up the site's SEO so people searching for our research can more easily find us. They responded immediately to feedback from the board after the site went live. They are very professional and easy to work with. Highly recommend.";
+
+// The line we highlight inside her review (verbatim substring).
+const KEY = "From the beginning they understood the site's key objective was to earn the trust of donors and their financial advisors.";
 
 const trustPills = ["81% to research", "Audited 2025", "Charity Navigator 4-star", "501(c)(3)", "EIN on the page"];
 
@@ -223,6 +252,22 @@ export default function BrainChemistryLabsPage() {
                     </li>
                   ))}
                 </ul>
+                <figure className="mt-8 rounded-r-xl border-l-4 border-beast-yellow bg-white px-6 py-6">
+                  <div className="mb-3 flex items-center gap-1 text-[#FBBC04]" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <svg key={i} className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" /></svg>
+                    ))}
+                    <span className="ml-2 font-mono-brand text-[11px] uppercase tracking-[0.14em] text-gray-400">Google review</span>
+                  </div>
+                  <blockquote>
+                    <p className="text-base leading-relaxed text-gray-600 lg:text-lg">
+                      &ldquo;{review.slice(0, review.indexOf(KEY))}
+                      <strong className="font-semibold text-beast-black">{KEY}</strong>
+                      {review.slice(review.indexOf(KEY) + KEY.length)}&rdquo;
+                    </p>
+                  </blockquote>
+                  <figcaption className="mt-4 text-sm text-gray-500">Marya King, Brain Chemistry Labs</figcaption>
+                </figure>
               </AnimatedSection>
             </div>
 
@@ -301,38 +346,19 @@ export default function BrainChemistryLabsPage() {
         <BclBrain />
       </section>
 
-      {/* MOTION */}
-      <section className="bg-white py-16 lg:py-24 overflow-hidden">
+      {/* MOTION: recordings of the live site */}
+      <section className="bg-beast-black py-16 lg:py-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-20">
           <AnimatedSection>
             <p className="section-eyebrow text-beast-pink mb-2">In Motion</p>
-            <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">Science You Can Follow.</h2>
-            <p className="text-gray-600 leading-relaxed max-w-2xl mb-12">
-              Screenshots can&apos;t show how this site moves, so these are recordings of the live pages. Twenty years of discovery you can click through, and diagrams that draw themselves as you scroll.
+            <h2 className="font-display text-3xl lg:text-4xl font-bold text-white mb-4">Science You Can Follow.</h2>
+            <p className="text-gray-400 leading-relaxed max-w-2xl mb-12">
+              Screenshots can&apos;t show how this site moves, so these are recordings of the live pages. Each one plays, then hands off to the next. Pick a row or a tab to jump between them.
             </p>
           </AnimatedSection>
-
           <AnimatedSection>
-            <BrowserFrame url="brainchemistrylabs.org/about">
-              <InViewVideo src="/assets/bcl/timeline.mp4" poster="/assets/bcl/timeline-poster.jpg" label="Clicking through the Brain Chemistry Labs timeline from 2004 to 2026" className="block aspect-[1440/900] w-full object-cover" />
-            </BrowserFrame>
-            <p className="text-sm text-gray-500 mt-3">From Guam to a blood test: each year opens its own chapter, with photos from the lab and the field.</p>
+            <ClipReel clips={clips} />
           </AnimatedSection>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
-            <AnimatedSection>
-              <BrowserFrame url="brainchemistrylabs.org/research/cyanobacteria">
-                <InViewVideo src="/assets/bcl/bmaa.mp4" poster="/assets/bcl/bmaa-poster.jpg" label="The Where BMAA Travels diagram drawing itself while scrolling" className="block aspect-[1440/900] w-full object-cover" />
-              </BrowserFrame>
-              <p className="text-sm text-gray-500 mt-3">Where BMAA travels: the diagram follows the toxin from cyanobacteria into the air as you scroll.</p>
-            </AnimatedSection>
-            <AnimatedSection delay={0.1}>
-              <BrowserFrame url="brainchemistrylabs.org/research/l-serine">
-                <InViewVideo src="/assets/bcl/lserine.mp4" poster="/assets/bcl/lserine-poster.jpg" label="The What is L-serine diagram drawing itself while scrolling" className="block aspect-[1440/900] w-full object-cover" />
-              </BrowserFrame>
-              <p className="text-sm text-gray-500 mt-3">What is L-serine: from the Ogimi diet to clinical trials, one line drawing at a time.</p>
-            </AnimatedSection>
-          </div>
         </div>
       </section>
 
