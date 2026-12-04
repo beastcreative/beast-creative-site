@@ -75,7 +75,7 @@ const ALL_STUDIES = {
     gradientFrom: "#1a0a14",
     gradientTo: "#10060d",
     glow: "rgba(237,21,100,0.25)",
-    image: "/assets/coinline-card.jpg",
+    image: "/assets/coinline/brand-hero.jpg",
   },
   "pioneer": {
     client: "Pioneer",

@@ -115,7 +115,7 @@ const caseStudies = [
     year: "2022",
     categories: ["Branding", "Naming", "Identity Design"],
     href: "/work/coinline",
-    image: "",
+    image: "/assets/coinline/brand-hero.jpg",
     gradientFrom: "#1a0a14",
     gradientTo: "#10060d",
     logo: { src: "/assets/logos/coinline.png", width: 524, height: 90 },
