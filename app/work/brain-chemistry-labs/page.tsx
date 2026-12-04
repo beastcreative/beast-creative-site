@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import IconButton from "@/components/ui/IconButton";
 import StatCounter from "@/components/ui/StatCounter";
 import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
+import BrowserFrame from "@/components/ui/BrowserFrame";
+import PhoneFrame from "@/components/ui/PhoneFrame";
+import InViewVideo from "@/components/ui/InViewVideo";
+import BclHero from "@/components/work/bcl/BclHero";
+import BclBrain from "@/components/work/bcl/BclBrain";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/brain-chemistry-labs" },
   title: "Brain Chemistry Labs | Nonprofit Research Website Built for Major Donors",
   description:
-    "Beast Creative redesigned and rebuilt brainchemistrylabs.org for a Jackson Hole neurodegenerative research nonprofit: a site built for major donors and their advisors, with 8 research program pages, 112 news articles, and SEO and AEO structure from launch day.",
+    "Beast Creative designed and built brainchemistrylabs.org for a Jackson Hole neurodegenerative research nonprofit: designed in real code from day one, built for major donors and their advisors, with 8 research program pages, 112 news articles, and SEO and AEO from launch.",
+  openGraph: { images: ["/assets/bcl-home.jpg"] },
 };
 
 const articleSchema = {
@@ -28,8 +33,6 @@ const articleSchema = {
     address: { "@type": "PostalAddress", addressLocality: "Jackson", addressRegion: "WY", addressCountry: "US" },
   },
 };
-
-const tags = ["Web Design", "Web Development", "SEO", "AEO", "Brand System", "Content Migration"];
 
 const approach = [
   {
@@ -52,9 +55,9 @@ const approach = [
   },
   {
     n: "4",
-    label: "Make the Science Easy to Find",
+    label: "Let Motion Explain the Science",
     detail:
-      "We organized twenty years of work into one page per research program, a publications library, a dated news archive, and full profiles for the scientists. Site search ties it together, so a visitor can go from a disease to the papers behind it in a few clicks.",
+      "Cyanobacteria, BMAA, and L-serine are hard to explain in a paragraph. So the science moves: an interactive brain that walks through prevention, diagnosis, and treatment, diagrams that draw themselves as you scroll, and a twenty-year timeline you can click through.",
   },
   {
     n: "5",
@@ -73,53 +76,20 @@ const results = [
   { label: "Search-ready on day one", detail: "sitemap, structured data, and a 19-question FAQ marked up for Google and AI answer engines." },
 ];
 
-const trustPills = ["81% to research", "Audited 2025", "Charity Navigator 4-star", "501(c)(3)", "EIN on the page"];
+const phones = [
+  { src: "/assets/bcl/m-home.mp4", poster: "/assets/bcl/m-home-poster.jpg", label: "Scrolling the Brain Chemistry Labs homepage on a phone", caption: "Homepage: proof and press before the first scroll ends.", tilt: "-4deg", delay: "0s", dur: "6s" },
+  { src: "/assets/bcl/m-menu.mp4", poster: "/assets/bcl/m-menu-poster.jpg", label: "Opening the Brain Chemistry Labs menu on a phone", caption: "One tap opens every research program.", tilt: "2deg", delay: "0.6s", dur: "7s" },
+  { src: "/assets/bcl/m-give.mp4", poster: "/assets/bcl/m-give-poster.jpg", label: "Scrolling the Brain Chemistry Labs Ways to Give page on a phone", caption: "Giving: the audited numbers come first.", tilt: "-2deg", delay: "1.2s", dur: "6.5s" },
+];
 
-const shadow = { boxShadow: "0px 5px 15px 0px rgba(0,0,0,0.3)" };
+const trustPills = ["81% to research", "Audited 2025", "Charity Navigator 4-star", "501(c)(3)", "EIN on the page"];
 
 export default function BrainChemistryLabsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 
-      {/* HERO */}
-      <section className="relative bg-beast-black pt-28 pb-16 lg:pt-40 lg:pb-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-near-black to-beast-black" />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <AnimatedSection>
-              <div className="flex flex-wrap gap-2 mb-5">
-                {tags.map((tag) => (
-                  <span key={tag} className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-beast-pink/15 text-beast-pink border border-beast-pink/20">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <p className="section-eyebrow text-beast-yellow mb-3">Case Study: Brain Chemistry Labs · 2026 · Nonprofit</p>
-              <h1 className="text-display-hero font-display font-extrabold text-white mb-6 leading-tight">
-                Serious Science.{" "}
-                <span>A Site to Match.</span>
-              </h1>
-              <p className="text-body-lead text-gray-300 max-w-xl">
-                Brain Chemistry Labs is a nonprofit research institute in Jackson Hole, Wyoming, working on the prevention, diagnosis, and treatment of diseases like ALS and Alzheimer&apos;s. Their work runs on major gifts. We designed and built a new website for the people who make those gifts, and launched it with the SEO and AEO structure to get the research found.
-              </p>
-            </AnimatedSection>
-
-            <AnimatedSection delay={0.15} className="flex justify-center lg:justify-end">
-              <div className="w-full max-w-xl rounded-2xl overflow-hidden border border-white/10" style={shadow}>
-                <Image
-                  src="/assets/bcl-home.jpg"
-                  alt="Brain Chemistry Labs homepage: Improving Patient Outcomes, over video of scientists in the Jackson Hole lab"
-                  width={2000}
-                  height={1250}
-                  className="w-full h-auto"
-                  priority
-                />
-              </div>
-            </AnimatedSection>
-          </div>
-        </div>
-      </section>
+      <BclHero />
 
       {/* STATS BAR */}
       <section className="bg-beast-yellow py-12 lg:py-16">
@@ -138,7 +108,7 @@ export default function BrainChemistryLabsPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-20">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* MAIN COLUMN */}
-            <div className="lg:col-span-2 space-y-12 order-2 lg:order-1">
+            <div className="lg:col-span-2 space-y-14 order-2 lg:order-1 min-w-0">
               {/* THE BRIEF */}
               <AnimatedSection>
                 <p className="section-eyebrow text-beast-pink mb-2">The Brief</p>
@@ -162,6 +132,32 @@ export default function BrainChemistryLabsPage() {
                 </div>
               </AnimatedSection>
 
+              {/* THE PROCESS */}
+              <AnimatedSection>
+                <p className="section-eyebrow text-beast-pink mb-2">The Process</p>
+                <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">
+                  No Mockups. The Client Clicked the Real Thing From Day One.
+                </h2>
+                <p className="text-gray-600 leading-relaxed mb-4">
+                  We don&apos;t hand clients flat Figma screens and ask them to imagine how it will feel. Every design review for Brain Chemistry Labs was a working website: real pages, real scrolling, real buttons, on their laptop and on their phone.
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  That changed the conversations. The team and board reacted to how the site actually behaved, not to a picture of it, so feedback was specific and decisions stuck. Once the design was locked, we built the production site on WordPress with Bricks, the platform the institute runs day to day.
+                </p>
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {[
+                    { k: "Designed in", v: "Real code" },
+                    { k: "Reviewed on", v: "Desktop + phone" },
+                    { k: "Launched on", v: "WordPress · Bricks" },
+                  ].map((s) => (
+                    <div key={s.k} className="rounded-xl bg-near-black px-5 py-4">
+                      <p className="font-mono-brand text-[11px] uppercase tracking-[0.14em] text-gray-500">{s.k}</p>
+                      <p className="mt-1 font-display text-lg font-bold text-white">{s.v}</p>
+                    </div>
+                  ))}
+                </div>
+              </AnimatedSection>
+
               {/* THE APPROACH */}
               <AnimatedSection>
                 <p className="section-eyebrow text-beast-pink mb-2">The Approach</p>
@@ -179,6 +175,31 @@ export default function BrainChemistryLabsPage() {
                         <p className="text-gray-600 text-sm leading-relaxed">{item.detail}</p>
                       </div>
                     </div>
+                  ))}
+                </div>
+              </AnimatedSection>
+
+              {/* MOBILE */}
+              <AnimatedSection>
+                <p className="section-eyebrow text-beast-pink mb-2">On the Phone</p>
+                <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">
+                  Built for the Phone in Their Pocket.
+                </h2>
+                <p className="text-gray-600 leading-relaxed mb-10">
+                  Plenty of donors first meet the institute on a phone, from a news story or a friend&apos;s text. The mobile site gets the same care: the Give button never leaves the header, and every research program is one tap away. These are recordings of the live site.
+                </p>
+                <div className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 pt-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+                  {phones.map((p) => (
+                    <figure key={p.src} className="w-[62%] shrink-0 snap-center sm:w-auto">
+                      <div className="bcl-phone-float" style={{ "--float-delay": p.delay, "--float-dur": p.dur } as React.CSSProperties}>
+                        <div className="bcl-phone" style={{ "--tilt": p.tilt } as React.CSSProperties}>
+                          <PhoneFrame>
+                            <InViewVideo src={p.src} poster={p.poster} label={p.label} className="absolute inset-0 h-full w-full object-cover object-top" />
+                          </PhoneFrame>
+                        </div>
+                      </div>
+                      <figcaption className="mt-5 text-center text-sm text-gray-500">{p.caption}</figcaption>
+                    </figure>
                   ))}
                 </div>
               </AnimatedSection>
@@ -264,58 +285,59 @@ export default function BrainChemistryLabsPage() {
         </div>
       </section>
 
-      {/* SITE SHOWCASE */}
+      {/* THE BRAIN: live interactive */}
+      <section className="bg-[#0F1211]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-20 pt-16 lg:pt-24">
+          <AnimatedSection>
+            <p className="section-eyebrow text-beast-pink mb-2">The Centerpiece</p>
+            <h2 className="font-display text-3xl lg:text-5xl font-bold text-white mb-4 max-w-3xl">
+              The Brain. Running Live, Right Here.
+            </h2>
+            <p className="text-gray-400 leading-relaxed max-w-2xl">
+              This is the interactive section we built for the Brain Chemistry Labs research page, running live on this page. Keep scrolling to move it through the three stages of their work. On a computer, move your cursor over it and it leans with you.
+            </p>
+          </AnimatedSection>
+        </div>
+        <BclBrain />
+      </section>
+
+      {/* MOTION */}
       <section className="bg-white py-16 lg:py-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-20">
           <AnimatedSection>
-            <p className="section-eyebrow text-beast-pink mb-2">Inside the Site</p>
-            <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">See It Live.</h2>
+            <p className="section-eyebrow text-beast-pink mb-2">In Motion</p>
+            <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">Science You Can Follow.</h2>
             <p className="text-gray-600 leading-relaxed max-w-2xl mb-12">
-              Not a mockup: these are screenshots of the live site at brainchemistrylabs.org. Clean, lab-white design with green used only where it signals something, and the institute&apos;s own people and lab on every page.
+              Screenshots can&apos;t show how this site moves, so these are recordings of the live pages. Twenty years of discovery you can click through, and diagrams that draw themselves as you scroll.
             </p>
           </AnimatedSection>
 
           <AnimatedSection>
-            <div className="rounded-2xl overflow-hidden border border-light-border" style={shadow}>
-              <Image src="/assets/bcl-research.jpg" alt="Brain Chemistry Labs research page: Prevention, Diagnosis, Treatment, with a senior scientist in the lab" width={2000} height={1250} className="w-full h-auto" />
-            </div>
-            <p className="text-sm text-gray-500 mt-3">The research hub: prevention, diagnosis, and treatment, told through the scientists doing the work.</p>
+            <BrowserFrame url="brainchemistrylabs.org/about">
+              <InViewVideo src="/assets/bcl/timeline.mp4" poster="/assets/bcl/timeline-poster.jpg" label="Clicking through the Brain Chemistry Labs timeline from 2004 to 2026" className="block aspect-[1440/900] w-full object-cover" />
+            </BrowserFrame>
+            <p className="text-sm text-gray-500 mt-3">From Guam to a blood test: each year opens its own chapter, with photos from the lab and the field.</p>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
             <AnimatedSection>
-              <div className="rounded-2xl overflow-hidden border border-light-border" style={shadow}>
-                <Image src="/assets/bcl-give.jpg" alt="Brain Chemistry Labs Ways to Give page with the audited 81, 16, 3 percent split, Charity Navigator rating, and EIN" width={2000} height={1250} className="w-full h-auto" />
-              </div>
-              <p className="text-sm text-gray-500 mt-3">The giving page leads with the proof: audited split, charity rating, and tax ID.</p>
+              <BrowserFrame url="brainchemistrylabs.org/research/cyanobacteria">
+                <InViewVideo src="/assets/bcl/bmaa.mp4" poster="/assets/bcl/bmaa-poster.jpg" label="The Where BMAA Travels diagram drawing itself while scrolling" className="block aspect-[1440/900] w-full object-cover" />
+              </BrowserFrame>
+              <p className="text-sm text-gray-500 mt-3">Where BMAA travels: the diagram follows the toxin from cyanobacteria into the air as you scroll.</p>
             </AnimatedSection>
             <AnimatedSection delay={0.1}>
-              <div className="rounded-2xl overflow-hidden border border-light-border" style={shadow}>
-                <Image src="/assets/bcl-people.jpg" alt="Brain Chemistry Labs Our People page listing institute staff with photos and titles" width={2000} height={1250} className="w-full h-auto" />
-              </div>
-              <p className="text-sm text-gray-500 mt-3">Real people, real credentials: staff, research affiliates, and the board, each easy to find.</p>
-            </AnimatedSection>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 mt-8">
-            <AnimatedSection>
-              <div className="rounded-2xl overflow-hidden border border-light-border" style={shadow}>
-                <Image src="/assets/bcl-impact.jpg" alt="Brain Chemistry Labs Our Impact page: 21 milestone papers, 20 years of research, 81 percent of gifts to research" width={2000} height={1250} className="w-full h-auto" />
-              </div>
-              <p className="text-sm text-gray-500 mt-3">Our Impact turns twenty years of papers into a timeline a donor can follow.</p>
-            </AnimatedSection>
-            <AnimatedSection delay={0.1}>
-              <div className="rounded-2xl overflow-hidden border border-light-border bg-[#0F1211] flex justify-center" style={shadow}>
-                <Image src="/assets/bcl-mobile.jpg" alt="Brain Chemistry Labs homepage on a phone, with the Give button in the header" width={780} height={1688} className="h-auto w-1/2 lg:w-[58%]" />
-              </div>
-              <p className="text-sm text-gray-500 mt-3">On a phone, the Give button never leaves the header.</p>
+              <BrowserFrame url="brainchemistrylabs.org/research/l-serine">
+                <InViewVideo src="/assets/bcl/lserine.mp4" poster="/assets/bcl/lserine-poster.jpg" label="The What is L-serine diagram drawing itself while scrolling" className="block aspect-[1440/900] w-full object-cover" />
+              </BrowserFrame>
+              <p className="text-sm text-gray-500 mt-3">What is L-serine: from the Ogimi diet to clinical trials, one line drawing at a time.</p>
             </AnimatedSection>
           </div>
         </div>
       </section>
 
       {/* RELATED */}
-      <RelatedCaseStudies related={["teksbuilder", "sweet-sensi", "sun-bird"]} />
+      <RelatedCaseStudies related={["teksbuilder", "coinline", "sweet-sensi"]} />
 
       {/* CTA */}
       <section className="bg-beast-black py-16 text-center">
