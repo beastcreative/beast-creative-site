@@ -347,17 +347,17 @@ export default function BrainChemistryLabsPage() {
       </section>
 
       {/* MOTION: recordings of the live site */}
-      <section className="bg-beast-black py-16 lg:py-24 overflow-hidden">
+      <section className="bg-[#F4F4F4] py-16 lg:py-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-20">
           <AnimatedSection>
             <p className="section-eyebrow text-beast-pink mb-2">In Motion</p>
-            <h2 className="font-display text-3xl lg:text-4xl font-bold text-white mb-4">Science You Can Follow.</h2>
-            <p className="text-gray-400 leading-relaxed max-w-2xl mb-12">
+            <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">Science You Can Follow.</h2>
+            <p className="text-gray-600 leading-relaxed max-w-2xl mb-12">
               Screenshots can&apos;t show how this site moves, so these are recordings of the live pages. Each one plays, then hands off to the next. Pick a row or a tab to jump between them.
             </p>
           </AnimatedSection>
           <AnimatedSection>
-            <ClipReel clips={clips} />
+            <ClipReel clips={clips} tone="light" />
           </AnimatedSection>
         </div>
       </section>
