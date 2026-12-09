@@ -84,6 +84,16 @@ const caseStudies = [
     image: "/assets/teksbuilder-hero.jpg",
   },
   {
+    client: "Brain Chemistry Labs",
+    campaign: "Nonprofit Research Website",
+    heroStat: "141",
+    heroStatLabel: "pages launched",
+    description: "A new site for a Jackson Hole research nonprofit, built for major donors: proof up front, one-click giving, and SEO and AEO from day one.",
+    category: "Web Design + SEO",
+    href: "/work/brain-chemistry-labs",
+    image: "/assets/bcl-home.jpg",
+  },
+  {
     client: "Williams Foods",
     campaign: "Back-to-School Sweepstakes",
     heroStat: "22,043",

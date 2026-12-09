@@ -305,7 +305,7 @@ export default function SweetSensiPage() {
         </div>
       </section>
 
-      <RelatedCaseStudies related={["coinline", "sun-bird", "williams-bts"]} />
+      <RelatedCaseStudies related={["brain-chemistry-labs", "coinline", "sun-bird"]} />
 
       <section className="bg-beast-black py-16 text-center">
         <div className="max-w-2xl mx-auto px-6">
