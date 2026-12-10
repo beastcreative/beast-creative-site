@@ -19,10 +19,10 @@ export default function MigrationLedger() {
       <ol className="grid gap-px overflow-hidden rounded-xl bg-black/5 sm:grid-cols-3">
         {steps.map((s, i) => (
           <li key={s.label} className="relative bg-white p-5">
-            <span className="led-label text-beast-black/45">0{i + 1}</span>
+            <span className="led-label text-beast-black/55">0{i + 1}</span>
             <p className="mt-2 font-display text-4xl font-extrabold leading-none text-beast-black">{s.n}</p>
             <p className="mt-2 font-display text-sm font-bold text-beast-black">{s.label}</p>
-            <p className="mt-1 text-xs leading-relaxed text-gray-500">{s.detail}</p>
+            <p className="mt-1 text-xs leading-relaxed text-gray-600">{s.detail}</p>
           </li>
         ))}
       </ol>
@@ -40,15 +40,15 @@ export default function MigrationLedger() {
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl bg-near-black px-5 py-4">
           <p className="font-display text-2xl font-extrabold text-beast-yellow">~12,900</p>
-          <p className="mt-1 text-xs leading-relaxed text-gray-400">search clicks that would otherwise have hit a 404 page</p>
+          <p className="mt-1 text-xs leading-relaxed text-white/70">search clicks that would otherwise have hit a 404 page</p>
         </div>
         <div className="rounded-xl bg-near-black px-5 py-4">
           <p className="font-display text-2xl font-extrabold text-beast-yellow">1,078</p>
-          <p className="mt-1 text-xs leading-relaxed text-gray-400">linking websites whose links still land on a real page</p>
+          <p className="mt-1 text-xs leading-relaxed text-white/70">linking websites whose links still land on a real page</p>
         </div>
       </div>
 
-      <p className="mt-5 font-mono-brand text-[11px] leading-relaxed text-gray-500">
+      <p className="mt-5 font-mono-brand text-[11px] leading-relaxed text-gray-600">
         URL pattern: dated blog posts → <span className="text-beast-black">/recipe/recipe-name/</span> and <span className="text-beast-black">/product/product-name/</span>
       </p>
     </div>

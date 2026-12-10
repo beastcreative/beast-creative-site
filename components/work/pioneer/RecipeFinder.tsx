@@ -119,7 +119,7 @@ export default function RecipeFinder() {
               <div className="p-3 sm:p-4">
                 <p className="line-clamp-2 font-display text-sm font-bold leading-snug sm:text-base" style={{ color: NAVY }}>{r.title}</p>
                 {r.prep !== null && (
-                  <p className="mt-1.5 text-[11px] text-gray-500 sm:text-xs">
+                  <p className="mt-1.5 text-[11px] text-gray-600 sm:text-xs">
                     Prep {fmt(r.prep)}{r.cook !== null && <> · Cook {fmt(r.cook)}</>}
                   </p>
                 )}
@@ -128,14 +128,14 @@ export default function RecipeFinder() {
           ))}
         </AnimatePresence>
         {matches.length === 0 && (
-          <p className="col-span-full self-center text-center text-sm text-gray-500">
+          <p className="col-span-full self-center text-center text-sm text-gray-600">
             No recipes with that pair yet. Try another mix.
           </p>
         )}
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/5 pt-5">
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-gray-600">
           {matches.length > SHOW ? `Showing ${SHOW} of ${matches.length}. ` : ""}Tap a card to open the live recipe.
         </p>
         <a href="https://pioneerbrand.com/recipes/" target="_blank" rel="noopener noreferrer" className="text-sm font-bold transition-opacity hover:opacity-70" style={{ color: NAVY }}>

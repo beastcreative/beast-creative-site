@@ -188,7 +188,7 @@ export default function BrainChemistryLabsPage() {
                     { k: "Launched on", v: "WordPress · Bricks" },
                   ].map((s) => (
                     <div key={s.k} className="rounded-xl bg-near-black px-5 py-4">
-                      <p className="font-mono-brand text-[11px] uppercase tracking-[0.14em] text-gray-500">{s.k}</p>
+                      <p className="font-mono-brand text-[11px] uppercase tracking-[0.14em] text-white/60">{s.k}</p>
                       <p className="mt-1 font-display text-lg font-bold text-white">{s.v}</p>
                     </div>
                   ))}
@@ -235,7 +235,7 @@ export default function BrainChemistryLabsPage() {
                           </PhoneFrame>
                         </div>
                       </div>
-                      <figcaption className="mt-5 text-center text-sm text-gray-500">{p.caption}</figcaption>
+                      <figcaption className="mt-5 text-center text-sm text-gray-600">{p.caption}</figcaption>
                     </figure>
                   ))}
                 </div>
@@ -265,7 +265,7 @@ export default function BrainChemistryLabsPage() {
                     {Array.from({ length: 5 }).map((_, i) => (
                       <svg key={i} className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" /></svg>
                     ))}
-                    <span className="ml-2 font-mono-brand text-[11px] uppercase tracking-[0.14em] text-gray-400">Google review</span>
+                    <span className="ml-2 font-mono-brand text-[11px] uppercase tracking-[0.14em] text-gray-600">Google review</span>
                   </div>
                   <blockquote>
                     <p className="text-base leading-relaxed text-gray-600 lg:text-lg">
@@ -274,7 +274,7 @@ export default function BrainChemistryLabsPage() {
                       {review.slice(review.indexOf(KEY) + KEY.length)}&rdquo;
                     </p>
                   </blockquote>
-                  <figcaption className="mt-4 text-sm text-gray-500">Marya King, Brain Chemistry Labs</figcaption>
+                  <figcaption className="mt-4 text-sm text-gray-600">Marya King, Brain Chemistry Labs</figcaption>
                 </figure>
               </AnimatedSection>
             </div>
