@@ -36,7 +36,7 @@ function Pill({ label, on, color, onClick }: { label: string; on: boolean; color
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className="rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
       style={on ? { backgroundColor: color, borderColor: color, color: "#fff", outlineColor: color } : { borderColor: `${color}55`, color, outlineColor: color }}
     >
       {label}
@@ -62,7 +62,7 @@ export default function RecipeFinder() {
         <div className="space-y-4">
           <div>
             <p className="led-label mb-2 text-beast-black/60">What are you making?</p>
-            <div className="flex flex-wrap gap-2">
+            <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               <Pill label="Everything" on={!meal} color={NAVY} onClick={() => setMeal(null)} />
               {MEALS.map((m) => (
                 <Pill key={m} label={m} on={meal === m} color={NAVY} onClick={() => setMeal(meal === m ? null : m)} />
@@ -71,7 +71,7 @@ export default function RecipeFinder() {
           </div>
           <div>
             <p className="led-label mb-2 text-beast-black/60">With which Pioneer mix?</p>
-            <div className="flex flex-wrap gap-2">
+            <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               <Pill label="Any mix" on={!mix} color={GOLD} onClick={() => setMix(null)} />
               {MIXES.map((m) => (
                 <Pill key={m} label={m} on={mix === m} color={GOLD} onClick={() => setMix(mix === m ? null : m)} />
@@ -79,7 +79,7 @@ export default function RecipeFinder() {
             </div>
           </div>
         </div>
-        <p className="font-display text-beast-black lg:text-right" aria-live="polite">
+        <p className="flex items-baseline gap-2 font-display text-beast-black lg:block lg:text-right" aria-live="polite">
           <span className="block text-5xl font-extrabold leading-none tabular-nums" style={{ color: NAVY }}>{matches.length}</span>
           <span className="led-label text-beast-black/60">of {ALL.length} recipes</span>
         </p>
@@ -110,9 +110,9 @@ export default function RecipeFinder() {
                   sizes="(min-width: 1024px) 20vw, 45vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                {r.meal[0] && (
+                {(meal ?? r.meal[0]) && (
                   <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold sm:text-[11px]" style={{ color: NAVY }}>
-                    {r.meal[0]}
+                    {meal ?? r.meal[0]}
                   </span>
                 )}
               </div>
