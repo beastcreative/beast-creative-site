@@ -320,7 +320,7 @@ export default function PioneerPage() {
       </section>
 
       {/* RECIPE FINDER: live interactive */}
-      <section className="bg-[#153A9D] py-16 lg:py-24 overflow-hidden">
+      <section className="bg-[#153A9D] py-16 lg:py-24 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-6 lg:px-20">
           <AnimatedSection>
             <p className="section-eyebrow mb-2 text-[#F2C55C]">The Centerpiece</p>
