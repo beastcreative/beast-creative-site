@@ -100,16 +100,16 @@ export default function PioneerHero({ tags, eyebrow, title, lead }: PioneerHeroP
         </div>
 
         <div onPointerMove={onMove} onPointerLeave={onLeave} className="relative">
-          <div ref={stage} className="relative mx-auto aspect-[1.08/1] w-full max-w-[640px]">
+          <div ref={stage} className="relative mx-auto aspect-[1/1] w-full max-w-[620px]">
             {/* Recipe photo, behind, top right */}
             <div className="ph-drop absolute inset-0" style={{ zIndex: 1 }}>
-              <Print place={{ top: "0%", right: "2%", width: "38%" }} rotate={7} depth={14} z={1} caption="168 recipes">
+              <Print place={{ top: "0%", right: "3%", width: "36%" }} rotate={6} depth={14} z={1} caption="168 recipes">
                 <Image src="/assets/pioneer/recipes/chicken-and-dumplings-recipe.webp" alt="Chicken and Dumplings, one of Pioneer's recipes" width={480} height={320} className="block aspect-[3/2] w-full object-cover" />
               </Print>
             </div>
             {/* Desktop recording, the main print */}
             <div className="ph-drop absolute inset-0" style={{ zIndex: 2 }}>
-              <Print place={{ top: "14%", left: "0%", width: "80%" }} rotate={-3} depth={8} z={2} caption="pioneerbrand.com">
+              <Print place={{ top: "29%", left: "0%", width: "78%" }} rotate={-3} depth={8} z={2} caption="pioneerbrand.com">
                 <InViewVideo
                   src="/assets/pioneer/home.mp4"
                   poster="/assets/pioneer/home-poster.jpg"
@@ -132,7 +132,7 @@ export default function PioneerHero({ tags, eyebrow, title, lead }: PioneerHeroP
             {/* The original flour mill seal, like a sticker on the pile */}
             <div className="ph-drop absolute inset-0" style={{ zIndex: 4 }}>
               <div
-                className="absolute bottom-[4%] left-[6%] w-[22%]"
+                className="absolute -bottom-[4%] left-[4%] w-[21%]"
                 style={{
                   transform: "translate3d(calc(var(--mx, 0) * 28px), calc(var(--my, 0) * 28px), 0) rotate(-10deg)",
                   transition: "transform 600ms cubic-bezier(0.16, 1, 0.3, 1)",
