@@ -4,6 +4,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import BrowserFrame from "@/components/ui/BrowserFrame";
 import TiltStage from "@/components/ui/TiltStage";
 
+const TONES = {
+  dark: { rule: "led-rule-dark", ruleOn: "border-white/5", num: "text-white/30", kicker: "text-white/45", title: "text-white/60 group-hover:text-white/80", titleOn: "text-white", caption: "text-gray-400" },
+  light: { rule: "led-rule", ruleOn: "border-black/5", num: "text-beast-black/45", kicker: "text-beast-black/60", title: "text-beast-black/45 group-hover:text-beast-black/75", titleOn: "text-beast-black", caption: "text-gray-600" },
+} as const;
+
 export interface Clip {
   /** Short tab label, e.g. "Our Story". */
   tab: string;
@@ -19,13 +24,15 @@ export interface Clip {
 }
 
 /**
- * A ledger index of screen recordings beside one browser window (dark section).
+ * A ledger index of screen recordings beside one browser window. `tone` matches
+ * the section background: "dark" (default) or "light".
  * The window has a real tab per clip; the active clip plays once with a progress
  * rule filling under its row, then hands off to the next. Hover, click, or tab
  * to switch. Clips download only near the viewport, pause when off screen or
  * when the tab is hidden, and never autoplay with reduced motion on.
  */
-export default function ClipReel({ clips }: { clips: Clip[] }) {
+export default function ClipReel({ clips, tone = "dark" }: { clips: Clip[]; tone?: "dark" | "light" }) {
+  const t = TONES[tone];
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
   const [load, setLoad] = useState(false);
@@ -91,11 +98,11 @@ export default function ClipReel({ clips }: { clips: Clip[] }) {
   return (
     <div ref={root} className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
       {/* Ledger index */}
-      <ul className="order-2 border-t led-rule-dark lg:order-1">
+      <ul className={`order-2 border-t lg:order-1 ${t.rule}`}>
         {clips.map((c, i) => {
           const on = i === active;
           return (
-            <li key={c.tab} className={`relative border-b transition-colors duration-300 ${on ? "border-white/5" : "led-rule-dark"}`}>
+            <li key={c.tab} className={`relative border-b transition-colors duration-300 ${on ? t.ruleOn : t.rule}`}>
               <button
                 type="button"
                 onClick={() => select(i, true)}
@@ -104,17 +111,17 @@ export default function ClipReel({ clips }: { clips: Clip[] }) {
                 aria-pressed={on}
                 className="group flex w-full items-start gap-4 py-6 text-left sm:gap-5"
               >
-                <span className={`led-label w-7 shrink-0 pt-1 transition-colors duration-300 ${on ? "text-beast-pink" : "text-white/30"}`}>0{i + 1}</span>
+                <span className={`led-label w-7 shrink-0 pt-1 transition-colors duration-300 ${on ? "text-beast-pink" : t.num}`}>0{i + 1}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="led-label block text-white/45">{c.kicker}</span>
-                  <span className={`mt-1 block font-display text-2xl font-bold uppercase leading-tight transition-colors duration-300 lg:text-[1.75rem] ${on ? "text-white" : "text-white/60 group-hover:text-white/80"}`}>
+                  <span className={`led-label block ${t.kicker}`}>{c.kicker}</span>
+                  <span className={`mt-1 block font-display text-2xl font-bold uppercase leading-tight transition-colors duration-300 lg:text-[1.75rem] ${on ? t.titleOn : t.title}`}>
                     {c.title}
                   </span>
                   <span
                     className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
                   >
                     <span className="overflow-hidden">
-                      <span className="block pt-3 text-sm leading-relaxed text-gray-400">{c.caption}</span>
+                      <span className={`block pt-3 text-sm leading-relaxed ${t.caption}`}>{c.caption}</span>
                     </span>
                   </span>
                 </span>
