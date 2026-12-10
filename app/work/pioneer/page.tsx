@@ -429,7 +429,7 @@ export default function PioneerPage() {
                     ))}
                   </div>
                   <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-gray-400">
-                    <strong className="text-white">Our rule:</strong> no made-up ratings or reviews, and no offer markup for a brand that doesn&apos;t sell online.
+                    <strong className="text-white">Our rule:</strong>{" "}no made-up ratings or reviews, and no offer markup for a brand that doesn&apos;t sell online.
                   </p>
                 </div>
               </AnimatedSection>
@@ -467,7 +467,8 @@ export default function PioneerPage() {
           </AnimatedSection>
           <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-black/5 bg-black/5 sm:grid-cols-2 lg:grid-cols-4">
             {workstreams.map((w, i) => (
-              <AnimatedSection key={w.title} delay={(i % 4) * 0.06} className="bg-white">
+              <div key={w.title} className="bg-white">
+              <AnimatedSection delay={(i % 4) * 0.06} className="h-full">
                 <div className="h-full p-6">
                   <p className="led-label text-beast-pink">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-2 font-display text-xl font-bold text-beast-black">{w.title}</h3>
@@ -481,6 +482,7 @@ export default function PioneerPage() {
                   </ul>
                 </div>
               </AnimatedSection>
+              </div>
             ))}
           </div>
           <p className="mt-6 text-sm text-gray-500">
