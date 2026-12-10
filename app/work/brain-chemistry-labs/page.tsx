@@ -6,7 +6,7 @@ import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
 import ClipReel, { type Clip } from "@/components/ui/ClipReel";
 import PhoneFrame from "@/components/ui/PhoneFrame";
 import InViewVideo from "@/components/ui/InViewVideo";
-import BclHero from "@/components/work/bcl/BclHero";
+import DeviceHero from "@/components/work/DeviceHero";
 import BclBrain from "@/components/work/bcl/BclBrain";
 
 export const metadata: Metadata = {
@@ -118,7 +118,15 @@ export default function BrainChemistryLabsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 
-      <BclHero />
+      <DeviceHero
+        tags={["Web Design", "Web Development", "SEO", "AEO", "Brand System", "Content Migration"]}
+        eyebrow="Case Study: Brain Chemistry Labs · 2026 · Nonprofit"
+        title={<>Serious Science.{" "}<span>A Site to Match.</span></>}
+        lead="Brain Chemistry Labs is a nonprofit research institute in Jackson Hole, Wyoming, working on the prevention, diagnosis, and treatment of diseases like ALS and Alzheimer's. Their work runs on major gifts. We designed and built a new website for the people who make those gifts, and launched it with the SEO and AEO structure to get the research found."
+        url="brainchemistrylabs.org"
+        desktop={{ src: "/assets/bcl/home.mp4", poster: "/assets/bcl/home-poster.jpg", label: "Scrolling the Brain Chemistry Labs homepage on desktop" }}
+        mobile={{ src: "/assets/bcl/m-home.mp4", poster: "/assets/bcl/m-home-poster.jpg", label: "Scrolling the Brain Chemistry Labs homepage on a phone" }}
+      />
 
       {/* STATS BAR */}
       <section className="bg-beast-yellow py-12 lg:py-16">
@@ -180,7 +188,7 @@ export default function BrainChemistryLabsPage() {
                     { k: "Launched on", v: "WordPress · Bricks" },
                   ].map((s) => (
                     <div key={s.k} className="rounded-xl bg-near-black px-5 py-4">
-                      <p className="font-mono-brand text-[11px] uppercase tracking-[0.14em] text-gray-500">{s.k}</p>
+                      <p className="font-mono-brand text-[11px] uppercase tracking-[0.14em] text-white/60">{s.k}</p>
                       <p className="mt-1 font-display text-lg font-bold text-white">{s.v}</p>
                     </div>
                   ))}
@@ -227,7 +235,7 @@ export default function BrainChemistryLabsPage() {
                           </PhoneFrame>
                         </div>
                       </div>
-                      <figcaption className="mt-5 text-center text-sm text-gray-500">{p.caption}</figcaption>
+                      <figcaption className="mt-5 text-center text-sm text-gray-600">{p.caption}</figcaption>
                     </figure>
                   ))}
                 </div>
@@ -257,7 +265,7 @@ export default function BrainChemistryLabsPage() {
                     {Array.from({ length: 5 }).map((_, i) => (
                       <svg key={i} className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" /></svg>
                     ))}
-                    <span className="ml-2 font-mono-brand text-[11px] uppercase tracking-[0.14em] text-gray-400">Google review</span>
+                    <span className="ml-2 font-mono-brand text-[11px] uppercase tracking-[0.14em] text-gray-600">Google review</span>
                   </div>
                   <blockquote>
                     <p className="text-base leading-relaxed text-gray-600 lg:text-lg">
@@ -266,7 +274,7 @@ export default function BrainChemistryLabsPage() {
                       {review.slice(review.indexOf(KEY) + KEY.length)}&rdquo;
                     </p>
                   </blockquote>
-                  <figcaption className="mt-4 text-sm text-gray-500">Marya King, Brain Chemistry Labs</figcaption>
+                  <figcaption className="mt-4 text-sm text-gray-600">Marya King, Brain Chemistry Labs</figcaption>
                 </figure>
               </AnimatedSection>
             </div>
@@ -357,13 +365,13 @@ export default function BrainChemistryLabsPage() {
             </p>
           </AnimatedSection>
           <AnimatedSection>
-            <ClipReel clips={clips} tone="light" />
+            <ClipReel clips={clips} site="Brain Chemistry Labs" tone="light" />
           </AnimatedSection>
         </div>
       </section>
 
       {/* RELATED */}
-      <RelatedCaseStudies related={["teksbuilder", "coinline", "sweet-sensi"]} />
+      <RelatedCaseStudies related={["pioneer", "coinline", "sweet-sensi"]} />
 
       {/* CTA */}
       <section className="bg-beast-black py-16 text-center">

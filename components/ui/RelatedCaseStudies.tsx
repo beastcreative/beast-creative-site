@@ -79,15 +79,15 @@ const ALL_STUDIES = {
   },
   "pioneer": {
     client: "Pioneer",
-    campaign: "Paid Media & ROAS Campaign",
-    stat: "7.03%",
-    statLabel: "CTR benchmark",
-    category: "Paid Media",
+    campaign: "Site Rebuild, Migration + SEO",
+    stat: "233",
+    statLabel: "301 redirects",
+    category: "SEO",
     href: "/work/pioneer",
     gradientFrom: "#0a0a1a",
     gradientTo: "#060612",
-    glow: "rgba(99,102,241,0.25)",
-    image: "", // add: "/assets/pioneer-hero.jpg"
+    glow: "rgba(21,58,157,0.35)",
+    image: "/assets/pioneer-home.jpg",
   },
   "teksbuilder": {
     client: "TEKSBuilder",

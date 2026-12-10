@@ -316,7 +316,7 @@ export default function SunBirdPage() {
         </div>
       </section>
 
-      <RelatedCaseStudies related={["williams-bts", "williams-allstars", "sweet-sensi"]} />
+      <RelatedCaseStudies related={["pioneer", "williams-bts", "williams-allstars"]} />
 
       <section className="bg-beast-black py-16 text-center">
         <div className="max-w-2xl mx-auto px-6">

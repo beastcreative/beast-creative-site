@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import IconButton from "@/components/ui/IconButton";
 import StatCounter from "@/components/ui/StatCounter";
 import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
+import ClipReel, { type Clip } from "@/components/ui/ClipReel";
+import PhoneFrame from "@/components/ui/PhoneFrame";
+import InViewVideo from "@/components/ui/InViewVideo";
+import DeviceHero from "@/components/work/DeviceHero";
+import FourClicks from "@/components/work/teks/FourClicks";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/teksbuilder" },
@@ -69,9 +73,48 @@ const approach = [
 const results = [
   { label: "Idea → launched SaaS in one week", detail: "vs the 6 to 12 month industry norm for a product of this scope." },
   { label: "Every K-12 standard, all subjects", detail: "a full standards database powering the generation engine." },
-  { label: "Six resource types × four reading levels", detail: "worksheets, lesson plans, exit tickets, assessments, and more, with each differentiated below / on / above grade + ELL." },
+  { label: "24 resource formats × four reading levels", detail: "worksheets, lesson plans, exit tickets, assessments, review games, and more, each differentiated below / on / above grade + ELL." },
   { label: "A growing network of state platforms", detail: "one codebase, each state mapped to its own standards, branding, and search footprint." },
   { label: "Launched with its funnel built in", detail: "free tier, teacher and school pricing, analytics, and SEO/AEO structure live on day one." },
+];
+
+const phones = [
+  { src: "/assets/teks/m-home.mp4", poster: "/assets/teks/m-home-poster.jpg", label: "Scrolling the TEKSBuilder homepage on a phone", caption: "The pitch, the sample, the proof.", tilt: "-4deg", delay: "0s", dur: "6s" },
+  { src: "/assets/teks/m-steps.mp4", poster: "/assets/teks/m-steps-poster.jpg", label: "Scrolling the How it works section of TEKSBuilder on a phone", caption: "Four clicks, standard to printout.", tilt: "2deg", delay: "0.6s", dur: "7s" },
+  { src: "/assets/teks/m-pricing.mp4", poster: "/assets/teks/m-pricing-poster.jpg", label: "Scrolling the TEKSBuilder pricing page on a phone", caption: "Pricing a teacher can say yes to.", tilt: "-2deg", delay: "1.2s", dur: "6.5s" },
+];
+
+const clips: Clip[] = [
+  {
+    tab: "How it works",
+    kicker: "/ · Four clicks",
+    title: "Standard to Printout",
+    caption: "Pick a grade and subject, choose the standard, pick a format, print. Then 24 formats to choose from.",
+    url: "teksbuilder.com",
+    src: "/assets/teks/steps.mp4",
+    poster: "/assets/teks/steps-poster.jpg",
+    label: "Scrolling the How it works and formats sections of TEKSBuilder",
+  },
+  {
+    tab: "Reading levels",
+    kicker: "/ · Differentiation",
+    title: "Four Reading Levels",
+    caption: "The feature teachers talk about, then the finished document: student copy, teacher copy, answer key, and exports.",
+    url: "teksbuilder.com",
+    src: "/assets/teks/levels.mp4",
+    poster: "/assets/teks/levels-poster.jpg",
+    label: "Scrolling the differentiation and finished document sections of TEKSBuilder",
+  },
+  {
+    tab: "Pricing",
+    kicker: "/pricing · Funnel",
+    title: "Free to Start",
+    caption: "A free tier with no credit card, then teacher and school plans. The funnel shipped on day one.",
+    url: "teksbuilder.com/pricing",
+    src: "/assets/teks/pricing.mp4",
+    poster: "/assets/teks/pricing-poster.jpg",
+    label: "Scrolling the TEKSBuilder pricing page",
+  },
 ];
 
 const statePills = ["TX · TEKS", "VA · SOL", "GA · GSE", "FL · BEST", "+ more states"];
@@ -81,51 +124,22 @@ export default function TeksbuilderPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 
-      {/* HERO */}
-      <section className="relative bg-beast-black pt-28 pb-16 lg:pt-40 lg:pb-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-near-black to-beast-black" />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <AnimatedSection>
-              <div className="flex flex-wrap gap-2 mb-5">
-                {tags.map((tag) => (
-                  <span key={tag} className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-beast-pink/15 text-beast-pink border border-beast-pink/20">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <p className="section-eyebrow text-beast-yellow mb-3">Case Study: TEKSBuilder · 2026 · In-House Product</p>
-              <h1 className="text-display-hero font-display font-extrabold text-white mb-6 leading-tight">
-                Idea to Launched SaaS{" "}
-                <span>In One Week.</span>
-              </h1>
-              <p className="text-body-lead text-gray-300 max-w-xl">
-                TEKSBuilder turns any teaching standard into a print-ready, differentiated classroom resource in seconds. Beast took it from concept to live, revenue-ready SaaS in one week, then scaled the same codebase into a network of state platforms. This is what AI-assisted development looks like when the team building it also knows how to launch it.
-              </p>
-            </AnimatedSection>
-
-            <AnimatedSection delay={0.15} className="flex justify-center lg:justify-end">
-              <div className="w-full max-w-xl rounded-2xl overflow-hidden border border-white/10" style={{ boxShadow: "0px 5px 15px 0px rgba(0,0,0,0.3)" }}>
-                <Image
-                  src="/assets/teksbuilder-hero.jpg"
-                  alt="TEKSBuilder homepage: turn any standard into a print-ready, differentiated worksheet in seconds"
-                  width={2000}
-                  height={937}
-                  className="w-full h-auto"
-                  priority
-                />
-              </div>
-            </AnimatedSection>
-          </div>
-        </div>
-      </section>
+      <DeviceHero
+        tags={tags}
+        eyebrow="Case Study: TEKSBuilder · 2026 · In-House Product"
+        title={<>Idea to Launched SaaS{" "}<span>In One Week.</span></>}
+        lead="TEKSBuilder turns any teaching standard into a print-ready, differentiated classroom resource in seconds. Beast took it from concept to live, revenue-ready SaaS in one week, then scaled the same codebase into a network of state platforms. This is what AI-assisted development looks like when the team building it also knows how to launch it."
+        url="teksbuilder.com"
+        desktop={{ src: "/assets/teks/home.mp4", poster: "/assets/teks/home-poster.jpg", label: "Scrolling the TEKSBuilder homepage on desktop" }}
+        mobile={{ src: "/assets/teks/m-home.mp4", poster: "/assets/teks/m-home-poster.jpg", label: "Scrolling the TEKSBuilder homepage on a phone" }}
+      />
 
       {/* STATS BAR */}
       <section className="bg-beast-yellow py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-20">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             <StatCounter value={7} label="Days to Launch" sublabel="idea → live SaaS" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
-            <StatCounter value={6} label="Resource Types" sublabel="worksheets to assessments" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
+            <StatCounter value={24} label="Resource Formats" sublabel="worksheets to review games" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
             <StatCounter value={4} label="Reading Levels" sublabel="below / on / above / ELL" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
             <StatCounter value={100} suffix="%" label="In-House Build" sublabel="strategy · brand · code · launch" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
           </div>
@@ -178,6 +192,31 @@ export default function TeksbuilderPage() {
                         <p className="text-gray-600 text-sm leading-relaxed">{item.detail}</p>
                       </div>
                     </div>
+                  ))}
+                </div>
+              </AnimatedSection>
+
+              {/* MOBILE */}
+              <AnimatedSection>
+                <p className="section-eyebrow text-beast-pink mb-2">On the Phone</p>
+                <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">
+                  Built for the Phone in the Teachers&apos; Lounge.
+                </h2>
+                <p className="text-gray-600 leading-relaxed mb-10">
+                  Teachers find TEKSBuilder on their phones, between classes. The whole funnel works there too. These are recordings of the live site.
+                </p>
+                <div className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 pt-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+                  {phones.map((p) => (
+                    <figure key={p.src} className="w-[62%] shrink-0 snap-center sm:w-auto">
+                      <div className="float-bob" style={{ "--float-delay": p.delay, "--float-dur": p.dur } as React.CSSProperties}>
+                        <div className="tilt-lift" style={{ "--tilt": p.tilt } as React.CSSProperties}>
+                          <PhoneFrame>
+                            <InViewVideo src={p.src} poster={p.poster} label={p.label} className="absolute inset-0 h-full w-full object-cover object-top" />
+                          </PhoneFrame>
+                        </div>
+                      </div>
+                      <figcaption className="mt-5 text-center text-sm text-gray-600">{p.caption}</figcaption>
+                    </figure>
                   ))}
                 </div>
               </AnimatedSection>
@@ -270,44 +309,34 @@ export default function TeksbuilderPage() {
         </div>
       </section>
 
+      {/* CENTERPIECE: try the flow */}
+      <section className="bg-[#0F4549] py-16 lg:py-24 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-6 lg:px-20">
+          <AnimatedSection>
+            <p className="section-eyebrow mb-2 text-[#F4B740]">The Centerpiece</p>
+            <h2 className="font-display text-3xl lg:text-5xl font-bold text-white mb-4 max-w-3xl">Four Clicks. Try Them Right Here.</h2>
+            <p className="text-white/75 leading-relaxed max-w-2xl mb-10">
+              The whole product promise in one interaction: standard in, classroom-ready worksheet out. Click through the flow the way a teacher does.
+            </p>
+          </AnimatedSection>
+          <AnimatedSection>
+            <FourClicks />
+          </AnimatedSection>
+        </div>
+      </section>
+
       {/* PRODUCT SHOWCASE */}
-      <section className="bg-white py-16 lg:py-24 overflow-hidden">
+      <section className="bg-[#F4F4F4] py-16 lg:py-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-20">
           <AnimatedSection>
             <p className="section-eyebrow text-beast-pink mb-2">Inside the Product</p>
             <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">See It Live.</h2>
             <p className="text-gray-600 leading-relaxed max-w-2xl mb-12">
-              Not a mockup: this is the shipped product, live now at teksbuilder.com. Standard to printout in four clicks, six resource types, four reading levels, and a full pricing funnel.
+              Not a mockup: these are recordings of the shipped product, live now at teksbuilder.com. Standard to printout in four clicks, 24 resource formats, four reading levels, and a full pricing funnel.
             </p>
           </AnimatedSection>
-
           <AnimatedSection>
-            <div className="rounded-2xl overflow-hidden border border-light-border" style={{ boxShadow: "0px 5px 15px 0px rgba(0,0,0,0.3)" }}>
-              <Image src="/assets/teksbuilder-flow.jpg" alt="TEKSBuilder: from standard to printout in four clicks" width={2000} height={1139} className="w-full h-auto" />
-            </div>
-            <p className="text-sm text-gray-500 mt-3">From standard to printout in four clicks, no prompt-writing, no blank page at 9pm.</p>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
-            <AnimatedSection>
-              <div className="rounded-2xl overflow-hidden border border-light-border aspect-[16/10]" style={{ boxShadow: "0px 5px 15px 0px rgba(0,0,0,0.3)", backgroundColor: "#fcf0e2" }}>
-                <Image src="/assets/teksbuilder-resources.jpg" alt="TEKSBuilder: six resource types, all mapped to the standard" width={2000} height={1111} className="w-full h-full object-contain" />
-              </div>
-              <p className="text-sm text-gray-500 mt-3">Six resource types (worksheets to stations), every one mapped to the standard.</p>
-            </AnimatedSection>
-            <AnimatedSection delay={0.1}>
-              <div className="rounded-2xl overflow-hidden border border-light-border aspect-[16/10]" style={{ boxShadow: "0px 5px 15px 0px rgba(0,0,0,0.3)", backgroundColor: "#fef7ed" }}>
-                <Image src="/assets/teksbuilder-differentiation.jpg" alt="TEKSBuilder: every resource in four reading levels" width={2000} height={958} className="w-full h-full object-contain" />
-              </div>
-              <p className="text-sm text-gray-500 mt-3">The killer feature: every resource ships in four reading levels, one click.</p>
-            </AnimatedSection>
-          </div>
-
-          <AnimatedSection>
-            <div className="rounded-2xl overflow-hidden border border-light-border mt-8" style={{ boxShadow: "0px 5px 15px 0px rgba(0,0,0,0.3)" }}>
-              <Image src="/assets/teksbuilder-pricing.jpg" alt="TEKSBuilder pricing: free tier, teacher and school plans" width={2000} height={1229} className="w-full h-auto" />
-            </div>
-            <p className="text-sm text-gray-500 mt-3">Launched with its funnel built in: free tier, teacher and school pricing on day one.</p>
+            <ClipReel clips={clips} site="TEKSBuilder" accent="#EF6C52" tone="light" />
           </AnimatedSection>
         </div>
       </section>
