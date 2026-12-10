@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import IconButton from "@/components/ui/IconButton";
 import StatCounter from "@/components/ui/StatCounter";
@@ -6,71 +7,184 @@ import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
 import ClipReel, { type Clip } from "@/components/ui/ClipReel";
 import PhoneFrame from "@/components/ui/PhoneFrame";
 import InViewVideo from "@/components/ui/InViewVideo";
+import FaqAccordion from "@/components/ui/FaqAccordion";
 import DeviceHero from "@/components/work/DeviceHero";
 import RecipeFinder from "@/components/work/pioneer/RecipeFinder";
+import MigrationLedger from "@/components/work/pioneer/MigrationLedger";
+import SchemaPeek from "@/components/work/pioneer/SchemaPeek";
+import { faqSchema } from "@/lib/schema";
+
+const URL = "https://beastcreativeagency.com/work/pioneer";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "https://beastcreativeagency.com/work/pioneer" },
-  title: "Pioneer Brand Website | Recipe-First Web Design for a Food Brand Since 1851",
+  alternates: { canonical: URL },
+  title: "Pioneer Brand Case Study: SEO Site Migration",
   description:
-    "Beast Creative designed, built, and maintains pioneerbrand.com for Pioneer, the gravy and baking mix brand founded in 1851: 168 filterable recipes with Recipe structured data, 41 products, and a where-to-buy page with 29 retailers, on WordPress and Bricks.",
-  openGraph: { images: ["/assets/pioneer-home.jpg"] },
-};
-
-const articleSchema = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: "Pioneer: A Recipe-First Website for a Food Brand Founded in 1851",
-  description:
-    "How Beast Creative Agency designed, built, and maintains pioneerbrand.com, the website for Pioneer gravy and baking mixes.",
-  image: "https://beastcreativeagency.com/assets/pioneer-home.jpg",
-  author: { "@type": "Organization", name: "Beast Creative Agency", url: "https://beastcreativeagency.com" },
-  publisher: { "@type": "Organization", name: "Beast Creative Agency", url: "https://beastcreativeagency.com" },
-  about: { "@type": "Brand", name: "Pioneer", url: "https://pioneerbrand.com" },
+    "How Beast rebuilt pioneerbrand.com, mapped 310 old URLs with 233 redirects, and added Recipe schema to 168 recipes for Google and AI search.",
+  openGraph: {
+    title: "Pioneer Brand Case Study: SEO Site Migration | Beast Creative Agency",
+    description:
+      "A 175-year-old food brand rebuilt on WordPress and Bricks without losing its search traffic, with Recipe and Product schema, llms.txt, and ongoing SEO.",
+    url: URL,
+    images: ["/assets/pioneer-home.jpg"],
+  },
 };
 
 const GOLD = "#B07F1C";
 
-const approach = [
+// ── Schema ──────────────────────────────────────────────────────────────────
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Pioneer Brand: Rebuilding a 175-Year-Old Food Brand's Website Without Losing Its Search Traffic",
+  description:
+    "How Beast Creative Agency rebuilt pioneerbrand.com on WordPress and Bricks, migrated 168 recipes and 41 products with 233 permanent redirects, and built the technical SEO, structured data, and AI search setup it runs on today.",
+  image: "https://beastcreativeagency.com/assets/pioneer-home.jpg",
+  mainEntityOfPage: URL,
+  author: { "@type": "Organization", name: "Beast Creative Agency", url: "https://beastcreativeagency.com" },
+  publisher: { "@type": "Organization", name: "Beast Creative Agency", url: "https://beastcreativeagency.com" },
+  about: {
+    "@type": "Brand",
+    name: "Pioneer",
+    url: "https://pioneerbrand.com",
+  },
+  mentions: [
+    { "@type": "Organization", name: "C.H. Guenther & Son", url: "https://chg.com" },
+    { "@type": "Thing", name: "301 redirect" },
+    { "@type": "Thing", name: "Schema.org Recipe structured data" },
+    { "@type": "Thing", name: "llms.txt" },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://beastcreativeagency.com" },
+    { "@type": "ListItem", position: 2, name: "Work", item: "https://beastcreativeagency.com/work" },
+    { "@type": "ListItem", position: 3, name: "Pioneer", item: URL },
+  ],
+};
+
+// ── Content ─────────────────────────────────────────────────────────────────
+const faqs = [
   {
-    n: "1",
-    label: "Answer \"What's for Dinner?\" First",
-    detail:
-      "Nobody wakes up wanting gravy mix. They want dinner, and Pioneer wins when its mix is the answer. So recipes lead: 168 of them, filterable by meal and by the Pioneer mix they use, so a visitor gets from a craving to a recipe in two taps.",
+    question: "What did Beast Creative do for Pioneer Brand?",
+    answer:
+      "Beast rebuilt pioneerbrand.com on WordPress with the Bricks Builder, replacing an Elementor site, and migrated 168 recipes and 41 products to clean /recipe/ and /product/ URLs. We ran the technical SEO, structured data, AI search setup, analytics, and trademark compliance, and we still maintain and advise on the site.",
   },
   {
-    n: "2",
-    label: "Make Every Recipe Easy to Cook From",
-    detail:
-      "Each recipe page opens with prep time, cook time, and servings, then a Jump to Recipe button for the cook standing at the stove. Ingredients are a checklist, steps are numbered, and the Pioneer products in the recipe link straight to their product pages.",
+    question: "How did Beast migrate pioneerbrand.com without losing search traffic?",
+    answer:
+      "We mapped all 310 old URLs and set up 233 permanent (301) redirects, using WordPress's own record of old URL slugs instead of guessing from similar URLs. 280 old URLs now reach a live page in one step, which kept about 12,900 search clicks and links from 1,078 websites from landing on 404 errors.",
   },
   {
-    n: "3",
-    label: "Put the Shelf One Click Away",
-    detail:
-      "A Find Us In Stores button sits in the header of every page. The Where to Buy page shows 29 retailers, from Walmart and Kroger to regional grocers, plus an Instacart button for anyone who would rather have it delivered.",
+    question: "What structured data does pioneerbrand.com use?",
+    answer:
+      "Custom-coded schema.org JSON-LD, built as a WordPress mu-plugin. All 168 recipes carry Recipe schema with ingredients, step-by-step instructions, prep, cook, and total time, servings, category, keywords, images, and video where a recipe has one. All 41 products carry Product schema with brand, description, size, and images. Organization and WebSite schema tie the Pioneer brand to its parent company, C.H. Guenther.",
   },
   {
-    n: "4",
-    label: "Tell 175 Years Like a Family Story",
-    detail:
-      "Pioneer started with a flour mill on the San Antonio River in 1851. The Our Heritage page tells that story with archival photos of the mill and the original flour seal, written to feel like a family history, not a corporate timeline.",
+    question: "Why doesn't Pioneer's recipe schema include star ratings?",
+    answer:
+      "Because there are no ratings to report. We don't add made-up aggregateRating or review markup, and we don't add offer markup where a brand doesn't sell online. Fake markup can cost a site its rich results, and it's not honest.",
   },
   {
-    n: "5",
-    label: "Built to Show Up in Search",
-    detail:
-      "Every recipe carries full Recipe structured data: times, yield, ingredients, and step-by-step instructions, so Google can show it as a rich result and AI assistants can read it cleanly. Clean URLs and a full sitemap cover the rest.",
+    question: "How is pioneerbrand.com set up for AI search?",
+    answer:
+      "The site serves a dynamic llms.txt file that tells AI crawlers what Pioneer is and where its products and recipes live. Combined with complete Recipe and Product schema and clear, descriptive copy on every page, AI assistants and answer engines can read and cite the site accurately.",
+  },
+  {
+    question: "What platform is pioneerbrand.com built on?",
+    answer:
+      "WordPress with the Bricks Builder, a custom design system with navy and gold color tokens and self-hosted web fonts, custom post types and Advanced Custom Fields content models for recipes and products, and Rank Math Pro for SEO.",
+  },
+  {
+    question: "Does Beast still work on pioneerbrand.com?",
+    answer:
+      "Yes. We monitor Google Search Console, keep the content up to date, review structured data with Pioneer's SEO partner, and report on performance in Google Analytics 4. Pioneer is also the template for a single SEO and AI search standard across C.H. Guenther's brands.",
+  },
+];
+
+const workstreams = [
+  {
+    title: "Site Rebuild",
+    items: [
+      "Full redesign and rebuild on WordPress with the Bricks Builder, replacing the old Elementor site.",
+      "A custom design system: navy and gold color tokens, reusable CSS utility and component classes, and self-hosted web fonts.",
+      "Custom post types and Advanced Custom Fields content models for Recipe Details, Product Details, and recipe and product categories.",
+      "Reusable templates: mega menu header, footer, recipe single and archive, product single and archive.",
+    ],
+  },
+  {
+    title: "Technical SEO",
+    items: [
+      "A full audit of the old site: title tags, meta descriptions, one H1 per page, indexation, duplicate pages, page weight, and sitemap coverage.",
+      "Rank Math Pro set up with XML sitemaps, title templates, Open Graph tags, and noindex rules for thin archive, search, and template pages.",
+      "Indexation fixed: thin archives noindexed, templates out of the sitemap, the homepage's duplicate H1 removed.",
+      "Visible breadcrumbs on recipe and product pages, WebP images, and Core Web Vitals work.",
+    ],
+  },
+  {
+    title: "Structured Data",
+    items: [
+      "Custom-coded JSON-LD, built as a WordPress mu-plugin.",
+      "Recipe schema on all 168 recipes, including HowToStep instructions and VideoObject where a recipe has a video.",
+      "Product schema on all 41 products: brand, description, size, and images.",
+      "Organization and WebSite schema, plus a knowledge graph entity placing Pioneer under its parent, C.H. Guenther. Rich results checked regularly in Search Console.",
+    ],
+  },
+  {
+    title: "AI Search (GEO + AEO)",
+    items: [
+      "A dynamic llms.txt file that guides AI crawlers to Pioneer's products and recipes.",
+      "Complete, honest schema so answer engines read the facts straight from the page.",
+      "Clear category descriptions and product copy written to answer real questions.",
+    ],
+  },
+  {
+    title: "Content + Catalog SEO",
+    items: [
+      "Meta descriptions written for all 217 public URLs: no duplicates, every one within length limits.",
+      "Page titles rewritten across the catalog, and SEO descriptions for all 13 recipe and product categories.",
+      "Product titles and descriptions that tell package sizes apart, with the size in titles and headings.",
+      "Keyword research and a tracking sheet that ranks high-volume recipe keywords by priority, plus ongoing updates like the Heritage page for Pioneer's 175 years.",
+    ],
+  },
+  {
+    title: "Trademark Compliance",
+    items: [
+      "Researched Pioneer's federal trademark registrations with the USPTO.",
+      "Set the rule for the registered trademark symbol: on the first mention and in product names, not on every mention.",
+      "Built an automated checker that scans the whole site, flags missing or wrong ® symbols, and guided the fixes site-wide.",
+    ],
+  },
+  {
+    title: "Analytics + Reporting",
+    items: [
+      "Google Analytics 4 and Google Search Console reporting.",
+      "A before-and-after performance report on the redesign for Pioneer's marketing team.",
+      "Traced a measurement drop to its cause: the cookie consent banner was blocking GA4 tracking on all 13 C.H. Guenther brand sites.",
+    ],
+  },
+  {
+    title: "Ongoing Advisory",
+    items: [
+      "Search Console monitoring: sitemap submission, indexing problems, and rich result errors.",
+      "Structured data reviews and QA with Pioneer's SEO partner.",
+      "Pioneer is the template for one SEO and AI search standard across C.H. Guenther's brands, with a written program framework: six pillars, a migration protocol, and a responsibility chart (RACI).",
+      "Privacy Policy and Terms of Use pages created.",
+    ],
   },
 ];
 
 const results = [
-  { label: "Recipes first", detail: "168 recipes, filterable by meal type and by Pioneer mix, with a featured row on the homepage." },
-  { label: "A full catalog", detail: "41 products across gravy, baking, pancake and waffle, seasoning, flour and cornmeal, gluten free, and frozen." },
-  { label: "Where to buy, from every page", detail: "a Find Us In Stores button in the header, 29 retailers listed, and Instacart for delivery." },
-  { label: "Cook-friendly recipe pages", detail: "times and servings up top, Jump to Recipe, an ingredient checklist, and numbered steps." },
-  { label: "Search-ready", detail: "Recipe structured data on every recipe, so the details Google shows come straight from the page." },
-  { label: "A list that keeps growing", detail: "a Bake Memories Together newsletter signup on every page." },
+  { label: "Search equity kept", detail: "280 of 310 old URLs reach a live page in one step, keeping about 12,900 search clicks and 1,078 linking websites off 404 pages." },
+  { label: "Every recipe is a rich result candidate", detail: "full Recipe schema on all 168 recipes, Product schema on all 41 products." },
+  { label: "Clean, honest markup", detail: "no fake ratings, no offer markup for a brand that doesn't sell online." },
+  { label: "217 pages, 217 unique descriptions", detail: "every public URL has its own meta description within length limits." },
+  { label: "Readable by AI", detail: "a dynamic llms.txt and complete schema give answer engines the facts directly." },
+  { label: "Trademark done right", detail: "® usage set from USPTO records and checked site-wide by an automated tool." },
+  { label: "Measurement fixed", detail: "a consent banner blocking GA4 found and flagged across all 13 C.H. Guenther brand sites." },
 ];
 
 const phones = [
@@ -104,7 +218,7 @@ const clips: Clip[] = [
     tab: "Our Heritage",
     kicker: "/our-heritage · Story",
     title: "175 Years in One Scroll",
-    caption: "Archival photos of the original mill and the story of a family business that started in 1851.",
+    caption: "Archival photos of the original mill, updated for Pioneer's 175th year.",
     url: "pioneerbrand.com/our-heritage",
     src: "/assets/pioneer/heritage.mp4",
     poster: "/assets/pioneer/heritage-poster.jpg",
@@ -112,18 +226,24 @@ const clips: Clip[] = [
   },
 ];
 
-const recipeFeatures = ["Prep + cook time", "Servings", "Jump to Recipe", "Ingredient checklist", "Numbered steps", "Recipe schema"];
+const recipeFields = ["Ingredients", "HowToStep instructions", "Prep, cook + total time", "Servings", "Category", "Keywords", "Images", "Video where available"];
 
 export default function PioneerPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
 
       <DeviceHero
-        tags={["Web Design", "Web Development", "SEO", "Recipe + Product Catalog", "Website Care"]}
-        eyebrow="Case Study: Pioneer · Food Brand · Since 1851"
-        title={<>Since 1851.{" "}<span>Ready for Dinner Tonight.</span></>}
-        lead="Pioneer has made gravy and baking mixes since 1851. Families already trust the mix. The website's job is to get them cooking with it and send them to the store for more. We designed and built pioneerbrand.com around that idea, and we maintain it today."
+        tags={["Site Migration", "Web Design + Development", "Technical SEO", "Structured Data", "AEO + GEO", "Analytics"]}
+        eyebrow="Case Study: Pioneer · A C.H. Guenther Brand · Ongoing"
+        title={<>Since 1851.{" "}<span>Rebuilt to Be Found.</span></>}
+        lead={
+          <>
+            Pioneer® has made gravy and baking mixes since 1851. We rebuilt pioneerbrand.com from the ground up, moved 168 recipes and 41 products while keeping the search traffic they had earned, and set the site up to be read by Google and AI search. We still run it.
+          </>
+        }
         url="pioneerbrand.com"
         desktop={{ src: "/assets/pioneer/home.mp4", poster: "/assets/pioneer/home-poster.jpg", label: "Scrolling the Pioneer homepage on desktop" }}
         mobile={{ src: "/assets/pioneer/m-home.mp4", poster: "/assets/pioneer/m-home-poster.jpg", label: "Scrolling the Pioneer homepage on a phone" }}
@@ -133,10 +253,10 @@ export default function PioneerPage() {
       <section className="bg-beast-yellow py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-20">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            <StatCounter value={168} label="Recipes" sublabel="filter by meal + mix" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
-            <StatCounter value={41} label="Products" sublabel="7 categories" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
-            <StatCounter value={29} label="Retailers Listed" sublabel="plus Instacart delivery" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
-            <StatCounter value={175} label="Years of Story" sublabel="since 1851" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
+            <StatCounter value={233} label="301 Redirects" sublabel="mapped from 310 old URLs" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
+            <StatCounter value={12900} prefix="~" label="Search Clicks Kept" sublabel="that would have hit a 404" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
+            <StatCounter value={1078} label="Linking Sites Kept" sublabel="their links still land" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
+            <StatCounter value={168} label="Recipes With Schema" sublabel="plus 41 products" valueClassName="text-beast-black" labelClassName="text-beast-black/60" sublabelClassName="text-beast-black/40" />
           </div>
         </div>
       </section>
@@ -147,43 +267,62 @@ export default function PioneerPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* MAIN COLUMN */}
             <div className="lg:col-span-2 space-y-14 order-2 lg:order-1 min-w-0">
-              {/* THE BRIEF */}
+              {/* AT A GLANCE (answer first, for people and answer engines) */}
               <AnimatedSection>
-                <p className="section-eyebrow text-beast-pink mb-2">The Brief</p>
-                <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">
-                  A Pantry Staple Needs More Than a Product Page.
-                </h2>
-                <p className="text-gray-600 leading-relaxed mb-4">
-                  Pioneer is a family brand out of Texas, milling flour since 1851 and making the gravy, biscuit, and pancake mixes found in pantries across the country. People don&apos;t go looking for a gravy mix. They go looking for what to make tonight.
-                </p>
-                <p className="text-gray-600 leading-relaxed">
-                  So the site had four jobs: give people a dinner idea fast, make the recipe easy to cook from, show them where to buy the mix, and carry 175 years of history without feeling like a museum.
-                </p>
-                <div className="bg-white rounded-xl p-5 border-l-4 border-beast-pink mt-6">
-                  <p className="font-display font-bold text-beast-black text-sm mb-1">The Idea</p>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    For a food brand, the recipe is the ad. Every recipe that gets cooked is a box of mix that gets bought again.
+                <div className="rounded-2xl border-l-4 border-beast-pink bg-white p-6 lg:p-8">
+                  <p className="section-eyebrow text-beast-pink mb-2">At a Glance</p>
+                  <h2 className="font-display text-2xl lg:text-3xl font-bold text-beast-black mb-3">
+                    What Beast Built for Pioneer
+                  </h2>
+                  <p className="text-gray-600 leading-relaxed">
+                    Beast Creative rebuilt pioneerbrand.com, the website for Pioneer gravy and baking mixes from C.H. Guenther, on WordPress and Bricks. We migrated 168 recipes and 41 products to clean URLs with 233 permanent redirects, so 280 of the 310 old URLs still reach a live page in one step. Every recipe and product carries custom schema, the site serves an llms.txt for AI search, and Beast still runs its SEO, analytics, and upkeep.
                   </p>
                 </div>
               </AnimatedSection>
 
-              {/* THE BUILD */}
+              {/* THE BRIEF */}
               <AnimatedSection>
-                <p className="section-eyebrow text-beast-pink mb-2">The Build</p>
+                <p className="section-eyebrow text-beast-pink mb-2">The Brief</p>
                 <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">
-                  Built So Their Team Can Keep Adding Recipes.
+                  A New Site, Without Starting Search From Zero.
                 </h2>
                 <p className="text-gray-600 leading-relaxed mb-4">
-                  A recipe library only works if it keeps growing. We built pioneerbrand.com on WordPress with Bricks, with templates for recipes and products, so adding one means filling in a form, not filing a request with a developer. The new recipe lands in the right filters with its structured data in place.
+                  Pioneer is a family brand out of Texas, milling flour since 1851 and making the gravy, biscuit, and pancake mixes found in pantries across the country. Its old site ran on Elementor, with recipes published as dated blog posts. Years of search clicks and links from other websites pointed at those old addresses.
                 </p>
                 <p className="text-gray-600 leading-relaxed">
-                  The work didn&apos;t stop at launch. Beast maintains the site: updates, fixes, new pages, and keeping it fast.
+                  The job: rebuild the site so it&apos;s easier to cook from and easier to manage, move every recipe and product to a clean structure, and do it without throwing away the search traffic the brand had earned. Then make every page readable by Google and by the AI tools people now ask what to make for dinner.
+                </p>
+              </AnimatedSection>
+
+              {/* THE MIGRATION */}
+              <AnimatedSection>
+                <p className="section-eyebrow text-beast-pink mb-2">The Migration</p>
+                <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">
+                  310 Old URLs. Mapped, Not Guessed.
+                </h2>
+                <p className="text-gray-600 leading-relaxed mb-6">
+                  Migrations often lose traffic when redirects are guessed: match the old URL to whatever new page looks similar and hope. We used WordPress&apos;s own record of every old URL slug to map each address to its true new home, then set up permanent 301 redirects that send people and search engines straight to the right page.
+                </p>
+                <MigrationLedger />
+              </AnimatedSection>
+
+              {/* THE REBUILD */}
+              <AnimatedSection>
+                <p className="section-eyebrow text-beast-pink mb-2">The Rebuild</p>
+                <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">
+                  A Design System and Content Model Built to Grow.
+                </h2>
+                <p className="text-gray-600 leading-relaxed mb-4">
+                  We replaced Elementor with WordPress and the Bricks Builder, then built Pioneer its own design system: navy and gold color tokens, reusable component classes, and self-hosted fonts. Recipes and products became their own content types with structured fields, so adding a recipe means filling in prep time, servings, ingredients, and steps, not formatting a blog post.
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  Reusable templates run the mega menu, footer, and every recipe and product page, so a new recipe gets the same layout, breadcrumbs, and structured data as the other 168.
                 </p>
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
                     { k: "Built on", v: "WordPress · Bricks" },
-                    { k: "Recipe library", v: "168 and counting" },
-                    { k: "Maintained by", v: "Beast" },
+                    { k: "Content model", v: "Custom post types + ACF" },
+                    { k: "SEO", v: "Rank Math Pro" },
                   ].map((s) => (
                     <div key={s.k} className="rounded-xl bg-near-black px-5 py-4">
                       <p className="font-mono-brand text-[11px] uppercase tracking-[0.14em] text-gray-500">{s.k}</p>
@@ -193,25 +332,16 @@ export default function PioneerPage() {
                 </div>
               </AnimatedSection>
 
-              {/* THE APPROACH */}
+              {/* STRUCTURED DATA */}
               <AnimatedSection>
-                <p className="section-eyebrow text-beast-pink mb-2">The Approach</p>
-                <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-6">
-                  Recipes First. The Store Never Far Behind.
+                <p className="section-eyebrow text-beast-pink mb-2">Structured Data</p>
+                <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">
+                  Schema Google, and AI, Can Trust.
                 </h2>
-                <div className="space-y-6">
-                  {approach.map((item) => (
-                    <div key={item.n} className="flex gap-4">
-                      <span className="w-8 h-8 rounded-full bg-beast-pink/10 border border-beast-pink/20 text-beast-pink font-display font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
-                        {item.n}
-                      </span>
-                      <div>
-                        <p className="font-display font-bold text-beast-black mb-1">{item.label}</p>
-                        <p className="text-gray-600 text-sm leading-relaxed">{item.detail}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <p className="text-gray-600 leading-relaxed mb-6">
+                  We custom-coded the structured data as a WordPress mu-plugin, so it can&apos;t be switched off by accident. Every recipe tells search engines its ingredients, steps, times, servings, and video. Every product states its brand, size, and description. And the brand itself is defined as Pioneer, part of C.H. Guenther. This is what Google reads on a Pioneer recipe:
+                </p>
+                <SchemaPeek />
               </AnimatedSection>
 
               {/* MOBILE */}
@@ -221,7 +351,7 @@ export default function PioneerPage() {
                   Built for the Phone Propped on the Counter.
                 </h2>
                 <p className="text-gray-600 leading-relaxed mb-10">
-                  Recipes get read in the grocery aisle and cooked from a phone leaning on the backsplash. The mobile site is built for both. These are recordings of the live site.
+                  Recipes get read in the grocery aisle and cooked from a phone leaning on the backsplash. Each recipe opens with times and servings, a Jump to Recipe button, and an ingredient checklist. These are recordings of the live site.
                 </p>
                 <div className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 pt-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
                   {phones.map((p) => (
@@ -242,12 +372,9 @@ export default function PioneerPage() {
               {/* THE RESULTS */}
               <AnimatedSection>
                 <p className="section-eyebrow text-beast-pink mb-2">The Results</p>
-                <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">
-                  Live, Growing, and Looked After.
+                <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-6">
+                  Rebuilt, Migrated, and Still Found.
                 </h2>
-                <p className="text-gray-600 leading-relaxed mb-6">
-                  pioneerbrand.com is live and Beast keeps it running. Traffic and search numbers will be added here as they&apos;re reported. Same policy as every Beast case study: real numbers, attributed, documented.
-                </p>
                 <ul className="space-y-3">
                   {results.map((item) => (
                     <li key={item.label} className="flex gap-3">
@@ -267,12 +394,13 @@ export default function PioneerPage() {
                 <div className="bg-white rounded-2xl p-6 border border-gray-100">
                   <h3 className="font-display font-bold text-sm uppercase tracking-widest text-beast-pink mb-5">Project Overview</h3>
                   {[
-                    { label: "Client", value: "Pioneer" },
+                    { label: "Client", value: "Pioneer, a C.H. Guenther brand" },
                     { label: "Industry", value: "Food · Consumer packaged goods" },
                     { label: "Founded", value: "1851, Texas" },
-                    { label: "Platform", value: "WordPress · Bricks" },
-                    { label: "Services", value: "Web Design, Development, SEO, Recipe + Product Catalog, Ongoing Maintenance" },
-                    { label: "Status", value: "Live, maintained by Beast" },
+                    { label: "Platform", value: "WordPress · Bricks · Rank Math Pro" },
+                    { label: "Replaced", value: "Elementor site" },
+                    { label: "Services", value: "Site Migration, Web Design, Development, Technical SEO, Structured Data, AEO + GEO, Content SEO, Trademark Compliance, Analytics, Advisory" },
+                    { label: "Status", value: "Live, ongoing" },
                   ].map((item) => (
                     <div key={item.label} className="flex justify-between py-3 border-b border-gray-100 last:border-0 gap-4">
                       <span className="text-sm text-gray-500 shrink-0">{item.label}</span>
@@ -289,33 +417,79 @@ export default function PioneerPage() {
 
               <AnimatedSection delay={0.1}>
                 <div className="bg-near-black rounded-2xl p-6 border border-beast-pink/20">
-                  <h3 className="font-display font-bold text-sm uppercase tracking-widest text-beast-pink mb-2">On Every Recipe</h3>
+                  <h3 className="font-display font-bold text-sm uppercase tracking-widest text-beast-pink mb-2">Recipe Schema, All 168</h3>
                   <p className="text-sm text-gray-400 leading-relaxed mb-4">
-                    The same build on all 168, so every recipe is as easy to cook from as the last.
+                    What every Pioneer recipe tells Google and AI search:
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {recipeFeatures.map((p) => (
+                    {recipeFields.map((p) => (
                       <span key={p} className="rounded-full border text-xs px-3 py-1" style={{ borderColor: `${GOLD}99`, color: "#E2B856" }}>
                         {p}
                       </span>
                     ))}
                   </div>
+                  <p className="mt-5 border-t border-white/10 pt-4 text-xs leading-relaxed text-gray-400">
+                    <strong className="text-white">Our rule:</strong> no made-up ratings or reviews, and no offer markup for a brand that doesn&apos;t sell online.
+                  </p>
                 </div>
               </AnimatedSection>
 
               <AnimatedSection delay={0.15}>
                 <div className="bg-white rounded-2xl p-6 border border-gray-100">
-                  <h3 className="font-display font-bold text-sm uppercase tracking-widest text-beast-pink mb-4">Selling a Product People Use at Home?</h3>
+                  <h3 className="font-display font-bold text-sm uppercase tracking-widest text-beast-pink mb-4">Planning a Redesign?</h3>
                   <p className="text-sm text-gray-600 leading-relaxed mb-4">
-                    We build sites that show people how to use what you make, then where to buy it.
+                    We rebuild sites without losing the search traffic you&apos;ve earned, then set them up for Google and AI search.
                   </p>
-                  <IconButton href="/services/web-design" variant="dark" className="w-full justify-center">
-                    Web Design &amp; Development →
+                  <IconButton href="/services/seo-aeo" variant="dark" className="w-full justify-center">
+                    SEO + AEO Services →
                   </IconButton>
+                  <Link href="/services/web-design" className="mt-3 block text-center text-sm font-semibold text-beast-black hover:text-beast-pink transition-colors">
+                    Web Design &amp; Development →
+                  </Link>
                 </div>
               </AnimatedSection>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* EVERYTHING WE DO */}
+      <section className="bg-white py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-6 lg:px-20">
+          <AnimatedSection>
+            <p className="section-eyebrow text-beast-pink mb-2">The Full Scope</p>
+            <h2 className="font-display text-3xl lg:text-5xl font-bold text-beast-black mb-4 max-w-3xl">
+              Everything We Do for Pioneer.
+            </h2>
+            <p className="text-gray-600 leading-relaxed max-w-2xl mb-12">
+              The launch was the start. Here is the full scope of what Beast has done for pioneerbrand.com, and what we still do today.
+            </p>
+          </AnimatedSection>
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-black/5 bg-black/5 sm:grid-cols-2 lg:grid-cols-4">
+            {workstreams.map((w, i) => (
+              <AnimatedSection key={w.title} delay={(i % 4) * 0.06} className="bg-white">
+                <div className="h-full p-6">
+                  <p className="led-label text-beast-pink">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-2 font-display text-xl font-bold text-beast-black">{w.title}</h3>
+                  <ul className="mt-4 space-y-2.5">
+                    {w.items.map((it) => (
+                      <li key={it} className="flex gap-2 text-sm leading-relaxed text-gray-600">
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-beast-pink" />
+                        <span>{it}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-gray-500">
+            Running more than one brand? Read how we approach{" "}
+            <Link href="/blog/multi-brand-seo-holding-companies" className="font-semibold text-beast-black underline decoration-beast-pink/40 underline-offset-4 hover:text-beast-pink">
+              SEO for multi-brand companies
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
@@ -328,7 +502,7 @@ export default function PioneerPage() {
               The Recipe Finder. Try It Right Here.
             </h2>
             <p className="text-white/75 leading-relaxed max-w-2xl mb-10">
-              This is the recipe filter we built for pioneerbrand.com, running on Pioneer&apos;s real recipe library. Pick a meal, pick a mix, and watch the results change. Tap any recipe to open it on their site.
+              The recipe filter we built for pioneerbrand.com, running on Pioneer&apos;s real recipe library. Pick a meal, pick a mix, and watch the results change. Tap any recipe to open it on their site.
             </p>
           </AnimatedSection>
           <AnimatedSection>
@@ -353,6 +527,17 @@ export default function PioneerPage() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section className="bg-white py-16 lg:py-24">
+        <div className="max-w-4xl mx-auto px-6 lg:px-20">
+          <AnimatedSection>
+            <p className="section-eyebrow text-beast-pink mb-2">FAQ</p>
+            <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-8">Questions About the Pioneer Project</h2>
+            <FaqAccordion faqs={faqs} />
+          </AnimatedSection>
+        </div>
+      </section>
+
       {/* RELATED */}
       <RelatedCaseStudies related={["brain-chemistry-labs", "sun-bird", "sweet-sensi"]} />
 
@@ -360,8 +545,8 @@ export default function PioneerPage() {
       <section className="bg-beast-black py-16 text-center">
         <div className="max-w-2xl mx-auto px-6">
           <AnimatedSection>
-            <h2 className="font-display text-3xl font-bold text-white mb-4">Want a Website People Actually Use?</h2>
-            <p className="text-gray-400 mb-8">We build sites around what your customers came to do, then make the next step obvious. Let&apos;s look at yours.</p>
+            <h2 className="font-display text-3xl font-bold text-white mb-4">Redesigning Without Losing Rankings?</h2>
+            <p className="text-gray-400 mb-8">We map every URL, build the schema, and keep your search traffic through the move. Let&apos;s look at your site.</p>
             <IconButton href="/growth-assessment?type=work" icon="calendar">Start Your Growth Assessment</IconButton>
           </AnimatedSection>
         </div>

@@ -144,11 +144,11 @@ const caseStudies = [
   },
   {
     client: "Pioneer",
-    campaign: "Recipe-First Website for a Brand Since 1851",
-    heroStat: "168",
-    heroStatLabel: "recipes you can filter by meal and by mix",
+    campaign: "Site Rebuild, Migration + SEO for a Brand Since 1851",
+    heroStat: "233",
+    heroStatLabel: "301 redirects kept 280 of 310 old URLs reaching a live page",
     year: "Ongoing",
-    categories: ["Web Design", "Web Development", "SEO"],
+    categories: ["Web Design", "SEO", "Site Migration"],
     href: "/work/pioneer",
     image: "/assets/pioneer-home.jpg",
     gradientFrom: "#0a0a1a",
@@ -156,9 +156,9 @@ const caseStudies = [
     logo: { src: "/assets/logos/pioneer.png", width: 182, height: 117 },
     highlight: false,
     stats: [
-      { label: "Recipes", value: "168", sub: "filterable" },
-      { label: "Products", value: "41", sub: "7 categories" },
-      { label: "Retailers", value: "29", sub: "+ Instacart" },
+      { label: "Clicks Kept", value: "~12.9K", sub: "off 404s" },
+      { label: "Links Kept", value: "1,078", sub: "sites" },
+      { label: "Schema", value: "168", sub: "recipes" },
     ],
   },
 ];
