@@ -9,6 +9,7 @@
 //   scroll:Y:MS             smooth scroll to Y px over MS
 //   scrollby:DY:MS          smooth scroll by DY px over MS
 //   to:SELECTOR:MS[:OFF]    smooth scroll so SELECTOR's top sits OFF px (default 120) below the top
+//   totext:TEXT:MS[:OFF]    smooth scroll to the first h1/h2/h3 containing TEXT
 //   click:SELECTOR          click the first match (also works for text: click:text=Breakfast)
 //   press:SELECTOR          real mouse click at the element's center (press:text=Label works too)
 //   js:CODE                 run CODE in the page
@@ -120,6 +121,10 @@ try {
     else if (cmd === 'to') {
       const [sel, ms, off = '120'] = rest;
       await ev(scrollJs(`(document.querySelector(${JSON.stringify(sel)})?.getBoundingClientRect().top ?? 0) + scrollY - ${Number(off)}`, Number(ms)));
+    } else if (cmd === 'totext') {
+      // Smooth scroll so the first heading containing TEXT sits OFF px below the top.
+      const [text, ms, off = '120'] = rest;
+      await ev(scrollJs(`(([...document.querySelectorAll('h1,h2,h3')].find((h) => h.textContent.includes(${JSON.stringify(text)}))?.getBoundingClientRect().top ?? 0) + scrollY - ${Number(off)})`, Number(ms)));
     } else if (cmd === 'click') {
       const find = arg.startsWith('text=')
         ? `[...document.querySelectorAll('a,button,label,li,span')].find((e) => e.textContent.trim() === ${JSON.stringify(arg.slice(5))} && e.offsetParent)`
