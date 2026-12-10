@@ -6,6 +6,7 @@ import StatCounter from "@/components/ui/StatCounter";
 import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
 import IconButton from "@/components/ui/IconButton";
 import TiltCard from "@/components/ui/TiltCard";
+import WorkFaq from "@/components/work/WorkFaq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/williams-bowl" },
@@ -13,6 +14,29 @@ export const metadata: Metadata = {
   description:
     "How Beast Creative Agency launched the Williams Bowl, a 4-week NFL-style bracket sweepstakes for Williams Foods that generated 6,020 entries, 872 new Facebook followers, and proved the CPG sweepstakes model on a $1,500 budget.",
 };
+
+const faqs = [
+  {
+    "question": "What was the Williams Bowl?",
+    "answer": "A four-round bracket tournament for Williams Foods modeled on the NFL playoffs. Sixteen Williams seasonings were seeded as teams, and fans voted on head-to-head matchups each week, with an escalating prize each round, until one seasoning won the Williams Bowl."
+  },
+  {
+    "question": "What did the Williams Bowl achieve on a $1,500 budget?",
+    "answer": "6,020 entries, a $0.16 cost per click (43% below the $0.28 industry average), and 872 new Facebook page likes over four weeks."
+  },
+  {
+    "question": "Why did a bracket work better than a standard sweepstakes?",
+    "answer": "A standard sweepstakes gets one entry and then goes quiet. The bracket gave fans a reason to come back four times, once per round, and each vote entered them to win that round's prize."
+  },
+  {
+    "question": "How did the Williams Bowl reach people beyond Williams' own audience?",
+    "answer": "Beast partnered with an external sweepstakes aggregator website, which extended reach past Williams' social following and the paid media. That partnership became a repeatable part of the playbook for later Williams and Sun-Bird campaigns."
+  },
+  {
+    "question": "What came after the Williams Bowl?",
+    "answer": "It was the first campaign in the Williams series. Three months later, the back-to-school campaign generated 22,043 entries on $4,000. A year later, Williams All-Stars added 13,660 more with an email click rate 11x the industry average."
+  }
+];
 
 export default function WilliamsBowlPage() {
   return (
@@ -298,6 +322,9 @@ export default function WilliamsBowlPage() {
           </div>
         </div>
       </section>
+
+      <WorkFaq title="Questions About the Williams Bowl Campaign" faqs={faqs} />
+
 
       <RelatedCaseStudies related={["williams-bts", "williams-allstars", "sun-bird"]} />
 
