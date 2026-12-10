@@ -48,7 +48,7 @@ const marqueeItems = [
   "Google rankings + AI citations",
   "Local San Antonio SEO specialists",
   "11.6x email CTR from organic (Sweet Sensi)",
-  "500%+ MRR via SEO alone",
+  "566% MRR via SEO alone",
   "No long-term contracts",
 ];
 
@@ -126,7 +126,7 @@ export default function SEOSanAntonioPage() {
           <AnimatedSection>
             <div className="max-w-3xl">
               <p className="section-eyebrow text-beast-pink mb-4">Real Results</p>
-              <h2 className="font-display text-4xl lg:text-5xl font-bold text-white tracking-normal mb-6">500%+ MRR Growth. Zero Paid Ads.</h2>
+              <h2 className="font-display text-4xl lg:text-5xl font-bold text-white tracking-normal mb-6">566% MRR Growth. Zero Paid Ads.</h2>
               <p className="text-gray-300 text-lg leading-relaxed mb-4">
                 Sweet Sensi sells CBD products. Google won&apos;t run their ads. Facebook bans most CBD promotion. They came to us with a product people wanted and zero digital presence.
               </p>

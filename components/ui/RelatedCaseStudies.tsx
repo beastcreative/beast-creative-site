@@ -56,7 +56,7 @@ const ALL_STUDIES = {
   "sweet-sensi": {
     client: "Sweet Sensi",
     campaign: "CBD E-Commerce Growth",
-    stat: "500%+",
+    stat: "566%",
     statLabel: "MRR growth",
     category: "SEO + Social",
     href: "/work/sweet-sensi",
