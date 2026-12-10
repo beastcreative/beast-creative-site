@@ -7,6 +7,7 @@ import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
 import IconButton from "@/components/ui/IconButton";
 import SweetSensiHero from "@/components/ui/SweetSensiHero";
 import TradingCard from "@/components/ui/TradingCard";
+import WorkFaq from "@/components/work/WorkFaq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/sweet-sensi" },
@@ -14,6 +15,29 @@ export const metadata: Metadata = {
   description:
     "Beast Creative Agency grew Sweet Sensi's monthly recurring revenue by over 500% through a precision SEO and social media strategy in the highly regulated CBD industry, without relying on traditional paid advertising.",
 };
+
+const faqs = [
+  {
+    "question": "How did Beast grow Sweet Sensi without paid ads?",
+    "answer": "Google won't run CBD ads, and Facebook and Instagram ban most direct CBD promotion. So Beast built an organic engine instead: SEO and social media run as one system, tested and tuned continuously. Sweet Sensi's monthly recurring revenue grew by over 500% (566%, in the client's words) across 2023 and 2024 with no paid ad dependency."
+  },
+  {
+    "question": "What SEO work did Beast do for Sweet Sensi?",
+    "answer": "Technical optimization (speed, mobile, and structured data), a keyword strategy built on high-purchase-intent searches, content that builds trust and depth, and authority signals that told search engines Sweet Sensi was legitimate in a category full of low-quality players."
+  },
+  {
+    "question": "How do you run social media for a CBD brand when product promotion is restricted?",
+    "answer": "Lead with wellness content that genuinely serves the audience, like sleep, stress, and recovery, without tripping CBD advertising policies. Add brand storytelling that builds trust, user-generated content within platform guidelines, and community building that converts instead of chasing follower counts."
+  },
+  {
+    "question": "What is the SEO and social combo effect?",
+    "answer": "Each channel feeds the other. SEO content that ranks also gets shared on social. Social builds awareness that raises branded search, which strengthens SEO. Email captured from search traffic gets nurtured through social retargeting. The longer the system runs, the more efficient it gets."
+  },
+  {
+    "question": "What results did Sweet Sensi see?",
+    "answer": "Over 500% monthly recurring revenue growth (566%, per the client), a 9.5% email click rate against a 0.82% industry average, and $0 spent on paid ads. In the client's words, it was the most impactful marketing investment they had made."
+  }
+];
 
 export default function SweetSensiPage() {
   return (
@@ -304,6 +328,9 @@ export default function SweetSensiPage() {
           </AnimatedSection>
         </div>
       </section>
+
+      <WorkFaq title="Questions About the Sweet Sensi Growth Strategy" faqs={faqs} />
+
 
       <RelatedCaseStudies related={["brain-chemistry-labs", "coinline", "sun-bird"]} />
 

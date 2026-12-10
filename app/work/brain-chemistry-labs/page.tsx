@@ -8,6 +8,7 @@ import PhoneFrame from "@/components/ui/PhoneFrame";
 import InViewVideo from "@/components/ui/InViewVideo";
 import DeviceHero from "@/components/work/DeviceHero";
 import BclBrain from "@/components/work/bcl/BclBrain";
+import WorkFaq from "@/components/work/WorkFaq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/brain-chemistry-labs" },
@@ -112,6 +113,29 @@ const review =
 const KEY = "From the beginning they understood the site's key objective was to earn the trust of donors and their financial advisors.";
 
 const trustPills = ["81% to research", "Audited 2025", "Charity Navigator 4-star", "501(c)(3)", "EIN on the page"];
+
+const faqs = [
+  {
+    "question": "What did Beast Creative build for Brain Chemistry Labs?",
+    "answer": "Beast designed and built brainchemistrylabs.org, the new website for Brain Chemistry Labs, a nonprofit research institute in Jackson Hole, Wyoming, working on the prevention, diagnosis, and treatment of diseases like ALS and Alzheimer's. The site launched in 2026 with 141 pages, including 8 research program pages and 112 news articles, built on WordPress with Bricks and set up for SEO and AEO from day one."
+  },
+  {
+    "question": "Who is the Brain Chemistry Labs website designed for?",
+    "answer": "Donors considering a major gift and the financial advisors who vet those gifts. Every page was planned around the questions they ask first: where the money goes, who audits it, and who does the work. The giving page opens with the audited split of every dollar, the Charity Navigator rating, and the EIN."
+  },
+  {
+    "question": "How does the new site make giving easier?",
+    "answer": "The board said giving took too many clicks. Now a Make a Gift button sits in the header of every page and goes straight to the donation form, and major donors get a separate path to start a conversation instead of a checkout."
+  },
+  {
+    "question": "Why did Beast design the site in real code instead of mockups?",
+    "answer": "Every design review was a working website, on the client's laptop and phone, not flat Figma screens. The team and board reacted to how the site actually behaved, so feedback was specific and decisions stuck. Once the design was locked, Beast built the production site on WordPress with Bricks, the platform the institute runs day to day."
+  },
+  {
+    "question": "How is the Brain Chemistry Labs site set up for search and AI answers?",
+    "answer": "Clean URLs, a full sitemap, structured data for the organization, its people, and its FAQ, and a 19-question FAQ marked up for Google and AI answer engines. Answers are written so Google and AI assistants can quote the institute's own site directly."
+  }
+];
 
 export default function BrainChemistryLabsPage() {
   return (
@@ -369,6 +393,9 @@ export default function BrainChemistryLabsPage() {
           </AnimatedSection>
         </div>
       </section>
+
+      <WorkFaq title="Questions About the Brain Chemistry Labs Website" faqs={faqs} />
+
 
       {/* RELATED */}
       <RelatedCaseStudies related={["pioneer", "coinline", "sweet-sensi"]} />

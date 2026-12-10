@@ -6,6 +6,7 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import StatCounter from "@/components/ui/StatCounter";
 import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
 import IconButton from "@/components/ui/IconButton";
+import WorkFaq from "@/components/work/WorkFaq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/williams-bts" },
@@ -13,6 +14,29 @@ export const metadata: Metadata = {
   description:
     "Beast Creative Agency helped Williams Foods generate 22,043 sweepstakes entries, 2.2x their goal, on a $4,000 ad budget with 3.89% CTR and $0.18 CPC for the 'Williamize Your Food' back-to-school campaign.",
 };
+
+const faqs = [
+  {
+    "question": "What were the results of the Williams back-to-school campaign?",
+    "answer": "22,043 entries against a 10,000 goal (2.2x), a 3.89% click-through rate (4.4x the industry average), a $0.18 cost per click, and 287,896 people reached on a $4,000 budget over 31 days, August 30 to September 30, 2021."
+  },
+  {
+    "question": "What was Williamize Your Food?",
+    "answer": "A sweepstakes that asked people to submit their favorite homemade back-to-school food or snack for a chance to have Williams create a recipe named after them. The top 3 ideas became real Williamized recipes, featured on Williams' website and social media, alongside Walmart gift card prizes."
+  },
+  {
+    "question": "What data did the campaign collect?",
+    "answer": "The landing page captured each entrant's name, email, ZIP code, and favorite food to Williamize. The ZIP codes mapped where consumers are, which Williams can use for retail expansion planning, regional email, and future geo-targeting."
+  },
+  {
+    "question": "Where did the campaign run?",
+    "answer": "Facebook first, with Instagram second, targeting women 35 to 65. Mobile did most of the work: 93.6% of paid reach and 94.2% of paid link clicks came from mobile users."
+  },
+  {
+    "question": "What else did the campaign announce?",
+    "answer": "That Williams Chili Seasoning had landed in Walmart stores nationwide. The data from this campaign then fed directly into the strategy for Williams All-Stars, which generated another 13,660 entries."
+  }
+];
 
 export default function WilliamsBtsPage() {
   return (
@@ -87,7 +111,7 @@ export default function WilliamsBtsPage() {
                 <p className="section-eyebrow text-beast-pink mb-2">Campaign Creative</p>
                 <h2 className="font-display text-3xl font-bold text-beast-black mb-4">Spin to Win. Williamize Your Food.</h2>
                 <p className="text-gray-600 leading-relaxed mb-8">
-                  The creative leaned into the back-to-school energy with a bold, playful aesthetic: a Spin to Win mechanic paired with the "Williamize Your Food" sweepstakes concept. Eye-catching color and a clear prize hook made these impossible to scroll past.
+                  The creative leaned into the back-to-school energy with a bold, playful aesthetic: a Spin to Win mechanic paired with the &ldquo;Williamize Your Food&rdquo; sweepstakes concept. Eye-catching color and a clear prize hook made these impossible to scroll past.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-6 justify-center">
                   <div className="flex-1 max-w-[280px] mx-auto sm:mx-0 [transform:rotate(-2deg)_translateY(0px)] hover:[transform:rotate(0deg)_translateY(-8px)] transition-all duration-300 cursor-default"
@@ -264,6 +288,9 @@ export default function WilliamsBtsPage() {
           </div>
         </div>
       </section>
+
+      <WorkFaq title="Questions About the Williams Back-to-School Campaign" faqs={faqs} />
+
 
       <RelatedCaseStudies related={["williams-allstars", "sun-bird", "williams-bowl"]} />
 

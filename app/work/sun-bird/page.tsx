@@ -6,6 +6,7 @@ import StatCounter from "@/components/ui/StatCounter";
 import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
 import IconButton from "@/components/ui/IconButton";
 import FlipCard from "@/components/ui/FlipCard";
+import WorkFaq from "@/components/work/WorkFaq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/sun-bird" },
@@ -13,6 +14,29 @@ export const metadata: Metadata = {
   description:
     "Beast Creative Agency helped Sun-Bird Seasonings announce their national Walmart rollout with a sweepstakes that generated 36,581 entries, 3.6x their goal, at 7.03% CTR and $0.12 CPC: nearly 8x the industry benchmark.",
 };
+
+const faqs = [
+  {
+    "question": "What were the results of the Sun-Bird Walmart launch campaign?",
+    "answer": "The Bird Herd sweepstakes drove 36,581 entries against a 10,000 goal (3.6x) on a $6,000 ad budget, with a 7.03% click-through rate against a 0.89% industry average and a $0.12 cost per click against a $0.28 average. It reached 208,431 people over 38 days, August 23 to September 30, 2021."
+  },
+  {
+    "question": "What was the Bird Herd campaign?",
+    "answer": "A sweepstakes announcing that Sun-Bird Seasonings was landing in Walmart stores nationwide. Fans entered to win a $1,000 Walmart gift card and a gift pack of Sun-Bird products and branded swag. The Walmart gift card was a deliberate choice: it reinforced Walmart as the place to find Sun-Bird."
+  },
+  {
+    "question": "Why did the Sun-Bird campaign focus on mobile?",
+    "answer": "The target audience, women 35 to 65, spends its time on mobile. The results backed it up: mobile delivered 164,800 of the paid reach (80%) and 28,059 of the link clicks (94%)."
+  },
+  {
+    "question": "How did the campaign help Sun-Bird with Walmart buyers?",
+    "answer": "The 36,581 entries are first-party consumer records, each with a name, verified email, and ZIP code. Mapped against Walmart's national store footprint, they became a consumer demand heat map: geographic proof that real people in specific markets knew and wanted the brand."
+  },
+  {
+    "question": "What did Beast do for Sun-Bird Seasonings?",
+    "answer": "Strategy, creative, the landing page, paid social on Facebook and Instagram, and data strategy, including multiple creative variations tested in the first days, with budget shifted toward the winners."
+  }
+];
 
 export default function SunBirdPage() {
   return (
@@ -315,6 +339,9 @@ export default function SunBirdPage() {
 
         </div>
       </section>
+
+      <WorkFaq title="Questions About the Sun-Bird Campaign" faqs={faqs} />
+
 
       <RelatedCaseStudies related={["pioneer", "williams-bts", "williams-allstars"]} />
 

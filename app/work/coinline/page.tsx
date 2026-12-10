@@ -8,6 +8,7 @@ import IconButton from "@/components/ui/IconButton";
 import CoinlineHero from "@/components/ui/CoinlineHero";
 import ExpandingFlexCards from "@/components/ui/ExpandingFlexCards";
 import CoinlineGallery from "@/components/work/coinline/CoinlineGallery";
+import WorkFaq from "@/components/work/WorkFaq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/coinline" },
@@ -15,6 +16,29 @@ export const metadata: Metadata = {
   description:
     "How Beast Creative Agency named, branded, and launched Coinline Barcade, a retro-modern arcade brand built from zero into a full visual identity system with logo, apparel, signage, and digital presence.",
 };
+
+const faqs = [
+  {
+    "question": "What did Beast Creative create for Coinline Barcade?",
+    "answer": "A complete brand built from zero for a retro-modern bar and arcade concept: the name, the logo system with 8 variations, the color palette, the tone of voice, apparel and signage applications, and the strategy behind the digital presence and website. The work ran as a 6-month sprint from concept to full launch."
+  },
+  {
+    "question": "Where does the name Coinline come from?",
+    "answer": "A coin line is the line-up system from classic video game arcades: players reserved their spot on a busy machine by placing coins on the cabinet's bezel. People who know it feel the nostalgia right away, and people who don't still get it instantly: coins, a line, waiting to play. Coin plus line equals Coinline."
+  },
+  {
+    "question": "How was the Coinline logo designed?",
+    "answer": "The wordmark is custom drawn, with pixel-level geometric cutouts that reference 8-bit and 16-bit era graphics without being a literal pixel font. The O carries a centered square detail, a coin embedded in the word. It was designed to work on neon signage, embroidered apparel, digital screens, printed tokens, and merchandise, with eight logo variants for every use."
+  },
+  {
+    "question": "What are the Coinline brand colors?",
+    "answer": "Neon Magenta (#ed1564) as the hero color, Deep Purple (#1A0A2E) as the foundation, Electric Yellow (#F5E642) as the accent, and Interstellar Black (#0A0A0A) for structure and depth: the neon-lit, high-contrast language of arcade culture at its peak."
+  },
+  {
+    "question": "How did Beast research the brand before designing it?",
+    "answer": "Before any logo or color work, Beast went deep into arcade culture: its history, language, iconography, and community. That research set three design pillars: pixelated graphics as a cultural signal, specific gaming references instead of generic controllers, and a modern typeface so the brand feels retro-modern, not retro-only."
+  }
+];
 
 export default function CoinlinePage() {
   return (
@@ -314,6 +338,9 @@ export default function CoinlinePage() {
       </section>
 
       <CoinlineGallery />
+
+      <WorkFaq title="Questions About the Coinline Brand" faqs={faqs} />
+
 
       <RelatedCaseStudies related={["brain-chemistry-labs", "sweet-sensi", "sun-bird"]} />
 

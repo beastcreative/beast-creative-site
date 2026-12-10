@@ -7,6 +7,7 @@ import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
 import TradingCard from "@/components/ui/TradingCard";
 import IconButton from "@/components/ui/IconButton";
 import PhoneTilt from "@/components/ui/PhoneTilt";
+import WorkFaq from "@/components/work/WorkFaq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/williams-allstars" },
@@ -14,6 +15,29 @@ export const metadata: Metadata = {
   description:
     "How Beast Creative Agency designed a digital trading card collection campaign for Williams Foods that generated 13,660 entries, 200,475 reach, and a 9.5% email click rate across a 24-day March Madness window.",
 };
+
+const faqs = [
+  {
+    "question": "What was the Williams All-Stars campaign?",
+    "answer": "A March Madness sweepstakes for Williams Foods built on digital trading cards: custom Williams-branded sneakers, each featuring a different seasoning flavor. A new card dropped every three days, 8 in all, across a 24-day window from March 14 to April 6, 2022."
+  },
+  {
+    "question": "What were the results of Williams All-Stars?",
+    "answer": "13,660 entries, 200,475 people reached on Facebook and Instagram, 6,399 website sessions, and an email click rate of 9.5% against a 0.82% industry average (11.6x), with a 29.1% open rate across 26,413 sends."
+  },
+  {
+    "question": "How did digital trading cards bring fans back?",
+    "answer": "Every entry earned a downloadable card, and each new card drop was a new chance to enter. The more cards a fan collected, the more times they entered, which turned a one-time sweepstakes into repeat engagement across the whole tournament."
+  },
+  {
+    "question": "What were the prizes?",
+    "answer": "One grand prize winner got a $500 gift card, custom Williams sneakers, a printed pack of all 8 trading cards, their favorite basketball team's jersey, and a Williams product bundle. 25 Superfan winners were picked for their social engagement, which rewarded shares and comments beyond the entry form."
+  },
+  {
+    "question": "How did email drive the campaign?",
+    "answer": "Beast used Constant Contact to announce each new card drop to the growing Williams subscriber list. Nearly 1 in 10 recipients clicked through when a new card was announced."
+  }
+];
 
 export default function WilliamsAllstarsPage() {
   return (
@@ -320,6 +344,9 @@ export default function WilliamsAllstarsPage() {
           </div>
         </div>
       </section>
+
+      <WorkFaq title="Questions About the Williams All-Stars Campaign" faqs={faqs} />
+
 
       <RelatedCaseStudies related={["sun-bird", "williams-bts", "williams-bowl"]} />
 

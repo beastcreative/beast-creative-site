@@ -8,6 +8,7 @@ import PhoneFrame from "@/components/ui/PhoneFrame";
 import InViewVideo from "@/components/ui/InViewVideo";
 import DeviceHero from "@/components/work/DeviceHero";
 import FourClicks from "@/components/work/teks/FourClicks";
+import WorkFaq from "@/components/work/WorkFaq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/teksbuilder" },
@@ -118,6 +119,29 @@ const clips: Clip[] = [
 ];
 
 const statePills = ["TX · TEKS", "VA · SOL", "GA · GSE", "FL · BEST", "+ more states"];
+
+const faqs = [
+  {
+    "question": "What is TEKSBuilder?",
+    "answer": "An AI resource generator for K-12 teachers, built in-house by Beast Creative. A teacher picks a grade, subject, and standard, chooses a resource type, and gets a print-ready, standards-aligned resource in seconds, with versions for below-grade, on-grade, above-grade, and ELL students. It is live at teksbuilder.com."
+  },
+  {
+    "question": "How did Beast build TEKSBuilder in one week?",
+    "answer": "By scoping v1 to the one job teachers care about, standard to printout in a few clicks, and building with Beast's AI-assisted development process, with people making the calls on architecture, UX, and quality. That's how a full SaaS with auth, billing, a standards database, and a generation engine shipped in days instead of the usual 6 to 12 months."
+  },
+  {
+    "question": "What can teachers make with TEKSBuilder?",
+    "answer": "24 resource formats, from worksheets, lesson plans, and exit tickets to assessments and review games, each in four reading levels: below grade, on grade, above grade, and ELL support."
+  },
+  {
+    "question": "How does TEKSBuilder work beyond Texas?",
+    "answer": "Every state names and organizes its standards differently: Texas has TEKS, Virginia has SOL, Georgia has GSE, Florida has BEST. Beast built one codebase that powers a dedicated platform per state, each mapped to its own standards and its own search footprint."
+  },
+  {
+    "question": "Can Beast build a product like this for my idea?",
+    "answer": "Yes. TEKSBuilder is the proof behind Beast's AI App and SaaS Development service. Bring your idea to a free scoping call and we'll tell you what the smallest launchable version looks like, what it costs, and how fast it can be live."
+  }
+];
 
 export default function TeksbuilderPage() {
   return (
@@ -340,6 +364,9 @@ export default function TeksbuilderPage() {
           </AnimatedSection>
         </div>
       </section>
+
+      <WorkFaq title="Questions About TEKSBuilder" faqs={faqs} />
+
 
       {/* RELATED */}
       <RelatedCaseStudies related={["brain-chemistry-labs", "sweet-sensi", "coinline"]} />

@@ -5,13 +5,12 @@ import IconButton from "@/components/ui/IconButton";
 import StatCounter from "@/components/ui/StatCounter";
 import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
 import ClipReel, { type Clip } from "@/components/ui/ClipReel";
-import FaqAccordion from "@/components/ui/FaqAccordion";
 import PioneerHero from "@/components/work/pioneer/PioneerHero";
 import PhoneStory, { type PhoneStep } from "@/components/ui/PhoneStory";
 import RecipeFinder from "@/components/work/pioneer/RecipeFinder";
 import MigrationLedger from "@/components/work/pioneer/MigrationLedger";
 import SchemaPeek from "@/components/work/pioneer/SchemaPeek";
-import { faqSchema } from "@/lib/schema";
+import WorkFaq from "@/components/work/WorkFaq";
 
 const URL = "https://beastcreativeagency.com/work/pioneer";
 
@@ -253,7 +252,6 @@ export default function PioneerPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
 
       <PioneerHero
         tags={["Site Migration", "Web Design + Development", "Technical SEO", "Structured Data", "AEO + GEO", "Analytics"]}
@@ -537,16 +535,7 @@ export default function PioneerPage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="bg-white py-16 lg:py-24">
-        <div className="max-w-4xl mx-auto px-6 lg:px-20">
-          <AnimatedSection>
-            <p className="section-eyebrow text-beast-pink mb-2">FAQ</p>
-            <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-8">Questions About the Pioneer Project</h2>
-            <FaqAccordion faqs={faqs} />
-          </AnimatedSection>
-        </div>
-      </section>
+      <WorkFaq title="Questions About the Pioneer Project" faqs={faqs} />
 
       {/* RELATED */}
       <RelatedCaseStudies related={["brain-chemistry-labs", "sun-bird", "sweet-sensi"]} />
