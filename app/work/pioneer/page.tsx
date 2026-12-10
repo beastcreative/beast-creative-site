@@ -5,10 +5,9 @@ import IconButton from "@/components/ui/IconButton";
 import StatCounter from "@/components/ui/StatCounter";
 import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
 import ClipReel, { type Clip } from "@/components/ui/ClipReel";
-import PhoneFrame from "@/components/ui/PhoneFrame";
-import InViewVideo from "@/components/ui/InViewVideo";
 import FaqAccordion from "@/components/ui/FaqAccordion";
-import DeviceHero from "@/components/work/DeviceHero";
+import PioneerHero from "@/components/work/pioneer/PioneerHero";
+import PhoneStory, { type PhoneStep } from "@/components/ui/PhoneStory";
 import RecipeFinder from "@/components/work/pioneer/RecipeFinder";
 import MigrationLedger from "@/components/work/pioneer/MigrationLedger";
 import SchemaPeek from "@/components/work/pioneer/SchemaPeek";
@@ -187,10 +186,31 @@ const results = [
   { label: "Measurement fixed", detail: "a consent banner blocking GA4 found and flagged across all 13 C.H. Guenther brand sites." },
 ];
 
-const phones = [
-  { src: "/assets/pioneer/m-home.mp4", poster: "/assets/pioneer/m-home-poster.jpg", label: "Scrolling the Pioneer homepage on a phone", caption: "Homepage: the mixes, then dinner ideas.", tilt: "-4deg", delay: "0s", dur: "6s" },
-  { src: "/assets/pioneer/m-recipe.mp4", poster: "/assets/pioneer/m-recipe-poster.jpg", label: "Scrolling the Pioneer Chicken and Dumplings recipe on a phone", caption: "A recipe you can cook from, one-handed.", tilt: "2deg", delay: "0.6s", dur: "7s" },
-  { src: "/assets/pioneer/m-where.mp4", poster: "/assets/pioneer/m-where-poster.jpg", label: "Scrolling the Pioneer Where to Buy page on a phone", caption: "Where to Buy: the store, or Instacart.", tilt: "-2deg", delay: "1.2s", dur: "6.5s" },
+const phoneSteps: PhoneStep[] = [
+  {
+    kicker: "Homepage",
+    title: "The Mixes, Then Dinner.",
+    body: "The homepage leads with Pioneer's mixes, then turns straight to dinner ideas: everyday quick meals, special occasions, and snacks, each one a tap from a recipe.",
+    src: "/assets/pioneer/m-home.mp4",
+    poster: "/assets/pioneer/m-home-poster.jpg",
+    label: "Scrolling the Pioneer homepage on a phone",
+  },
+  {
+    kicker: "Recipe page",
+    title: "Cook From It, One-Handed.",
+    body: "Times and servings up top, a Jump to Recipe button, an ingredient checklist, and numbered steps. The Pioneer products in each recipe link to their product pages.",
+    src: "/assets/pioneer/m-recipe.mp4",
+    poster: "/assets/pioneer/m-recipe-poster.jpg",
+    label: "Scrolling the Pioneer Chicken and Dumplings recipe on a phone",
+  },
+  {
+    kicker: "Where to Buy",
+    title: "The Store, or Instacart.",
+    body: "29 retailers, from national chains to regional grocers, plus an Instacart button for anyone who would rather have it delivered.",
+    src: "/assets/pioneer/m-where.mp4",
+    poster: "/assets/pioneer/m-where-poster.jpg",
+    label: "Scrolling the Pioneer Where to Buy page on a phone",
+  },
 ];
 
 const clips: Clip[] = [
@@ -235,7 +255,7 @@ export default function PioneerPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
 
-      <DeviceHero
+      <PioneerHero
         tags={["Site Migration", "Web Design + Development", "Technical SEO", "Structured Data", "AEO + GEO", "Analytics"]}
         eyebrow="Case Study: Pioneer · A C.H. Guenther Brand · Ongoing"
         title={<>Since 1851.{" "}<span>Rebuilt to Be Found.</span></>}
@@ -244,9 +264,6 @@ export default function PioneerPage() {
             Pioneer® has made gravy and baking mixes since 1851. We rebuilt pioneerbrand.com from the ground up, moved 168 recipes and 41 products while keeping the search traffic they had earned, and set the site up to be read by Google and AI search. We still run it.
           </>
         }
-        url="pioneerbrand.com"
-        desktop={{ src: "/assets/pioneer/home.mp4", poster: "/assets/pioneer/home-poster.jpg", label: "Scrolling the Pioneer homepage on desktop" }}
-        mobile={{ src: "/assets/pioneer/m-home.mp4", poster: "/assets/pioneer/m-home-poster.jpg", label: "Scrolling the Pioneer homepage on a phone" }}
       />
 
       {/* STATS BAR */}
@@ -325,7 +342,7 @@ export default function PioneerPage() {
                     { k: "SEO", v: "Rank Math Pro" },
                   ].map((s) => (
                     <div key={s.k} className="rounded-xl bg-near-black px-5 py-4">
-                      <p className="font-mono-brand text-[11px] uppercase tracking-[0.14em] text-gray-500">{s.k}</p>
+                      <p className="font-mono-brand text-[11px] uppercase tracking-[0.14em] text-white/60">{s.k}</p>
                       <p className="mt-1 font-display text-lg font-bold text-white">{s.v}</p>
                     </div>
                   ))}
@@ -342,31 +359,6 @@ export default function PioneerPage() {
                   We custom-coded the structured data as a WordPress mu-plugin, so it can&apos;t be switched off by accident. Every recipe tells search engines its ingredients, steps, times, servings, and video. Every product states its brand, size, and description. And the brand itself is defined as Pioneer, part of C.H. Guenther. This is what Google reads on a Pioneer recipe:
                 </p>
                 <SchemaPeek />
-              </AnimatedSection>
-
-              {/* MOBILE */}
-              <AnimatedSection>
-                <p className="section-eyebrow text-beast-pink mb-2">On the Phone</p>
-                <h2 className="font-display text-3xl lg:text-4xl font-bold text-beast-black mb-4">
-                  Built for the Phone Propped on the Counter.
-                </h2>
-                <p className="text-gray-600 leading-relaxed mb-10">
-                  Recipes get read in the grocery aisle and cooked from a phone leaning on the backsplash. Each recipe opens with times and servings, a Jump to Recipe button, and an ingredient checklist. These are recordings of the live site.
-                </p>
-                <div className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 pt-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
-                  {phones.map((p) => (
-                    <figure key={p.src} className="w-[62%] shrink-0 snap-center sm:w-auto">
-                      <div className="float-bob" style={{ "--float-delay": p.delay, "--float-dur": p.dur } as React.CSSProperties}>
-                        <div className="tilt-lift" style={{ "--tilt": p.tilt } as React.CSSProperties}>
-                          <PhoneFrame>
-                            <InViewVideo src={p.src} poster={p.poster} label={p.label} className="absolute inset-0 h-full w-full object-cover object-top" />
-                          </PhoneFrame>
-                        </div>
-                      </div>
-                      <figcaption className="mt-5 text-center text-sm text-gray-500">{p.caption}</figcaption>
-                    </figure>
-                  ))}
-                </div>
               </AnimatedSection>
 
               {/* THE RESULTS */}
@@ -453,8 +445,24 @@ export default function PioneerPage() {
         </div>
       </section>
 
+      {/* ON THE PHONE: pinned phone story */}
+      <section className="bg-white py-16 lg:py-8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-20">
+          <AnimatedSection className="lg:pt-16">
+            <p className="section-eyebrow text-beast-pink mb-2">On the Phone</p>
+            <h2 className="font-display text-3xl lg:text-5xl font-bold text-beast-black mb-4 max-w-3xl">
+              Built for the Phone Propped on the Counter.
+            </h2>
+            <p className="text-gray-600 leading-relaxed max-w-2xl mb-10 lg:mb-0">
+              Recipes get read in the grocery aisle and cooked from a phone leaning on the backsplash. Scroll through three screens of the live site.
+            </p>
+          </AnimatedSection>
+          <PhoneStory steps={phoneSteps} accent="#153A9D" />
+        </div>
+      </section>
+
       {/* EVERYTHING WE DO */}
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-[#F4F4F4] py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-20">
           <AnimatedSection>
             <p className="section-eyebrow text-beast-pink mb-2">The Full Scope</p>
@@ -485,7 +493,7 @@ export default function PioneerPage() {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-sm text-gray-500">
+          <p className="mt-6 text-sm text-gray-600">
             Running more than one brand? Read how we approach{" "}
             <Link href="/blog/multi-brand-seo-holding-companies" className="font-semibold text-beast-black underline decoration-beast-pink/40 underline-offset-4 hover:text-beast-pink">
               SEO for multi-brand companies
