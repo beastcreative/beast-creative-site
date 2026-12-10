@@ -31,7 +31,16 @@ export interface Clip {
  * to switch. Clips download only near the viewport, pause when off screen or
  * when the tab is hidden, and never autoplay with reduced motion on.
  */
-export default function ClipReel({ clips, tone = "dark" }: { clips: Clip[]; tone?: "dark" | "light" }) {
+interface ClipReelProps {
+  clips: Clip[];
+  /** Site name shown after each tab label, e.g. "Brain Chemistry Labs". */
+  site: string;
+  /** Color of the active tab's dot (the client's brand color). */
+  accent?: string;
+  tone?: "dark" | "light";
+}
+
+export default function ClipReel({ clips, site, accent = "#62E27C", tone = "dark" }: ClipReelProps) {
   const t = TONES[tone];
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -90,8 +99,8 @@ export default function ClipReel({ clips, tone = "dark" }: { clips: Clip[]; tone
         i === active ? "bg-[#1b1b1b] text-gray-200" : "text-gray-500 hover:bg-white/5 hover:text-gray-300"
       }`}
     >
-      <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${i === active ? "bg-[#62E27C]" : "bg-white/20"}`} />
-      <span className="truncate">{c.tab} · Brain Chemistry Labs</span>
+      <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${i === active ? "" : "bg-white/20"}`} style={i === active ? { backgroundColor: accent } : undefined} />
+      <span className="truncate">{c.tab} · {site}</span>
     </button>
   ));
 

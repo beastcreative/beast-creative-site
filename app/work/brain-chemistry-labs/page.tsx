@@ -6,7 +6,7 @@ import RelatedCaseStudies from "@/components/ui/RelatedCaseStudies";
 import ClipReel, { type Clip } from "@/components/ui/ClipReel";
 import PhoneFrame from "@/components/ui/PhoneFrame";
 import InViewVideo from "@/components/ui/InViewVideo";
-import BclHero from "@/components/work/bcl/BclHero";
+import DeviceHero from "@/components/work/DeviceHero";
 import BclBrain from "@/components/work/bcl/BclBrain";
 
 export const metadata: Metadata = {
@@ -118,7 +118,15 @@ export default function BrainChemistryLabsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 
-      <BclHero />
+      <DeviceHero
+        tags={["Web Design", "Web Development", "SEO", "AEO", "Brand System", "Content Migration"]}
+        eyebrow="Case Study: Brain Chemistry Labs · 2026 · Nonprofit"
+        title={<>Serious Science.{" "}<span>A Site to Match.</span></>}
+        lead="Brain Chemistry Labs is a nonprofit research institute in Jackson Hole, Wyoming, working on the prevention, diagnosis, and treatment of diseases like ALS and Alzheimer's. Their work runs on major gifts. We designed and built a new website for the people who make those gifts, and launched it with the SEO and AEO structure to get the research found."
+        url="brainchemistrylabs.org"
+        desktop={{ src: "/assets/bcl/home.mp4", poster: "/assets/bcl/home-poster.jpg", label: "Scrolling the Brain Chemistry Labs homepage on desktop" }}
+        mobile={{ src: "/assets/bcl/m-home.mp4", poster: "/assets/bcl/m-home-poster.jpg", label: "Scrolling the Brain Chemistry Labs homepage on a phone" }}
+      />
 
       {/* STATS BAR */}
       <section className="bg-beast-yellow py-12 lg:py-16">
@@ -357,13 +365,13 @@ export default function BrainChemistryLabsPage() {
             </p>
           </AnimatedSection>
           <AnimatedSection>
-            <ClipReel clips={clips} tone="light" />
+            <ClipReel clips={clips} site="Brain Chemistry Labs" tone="light" />
           </AnimatedSection>
         </div>
       </section>
 
       {/* RELATED */}
-      <RelatedCaseStudies related={["teksbuilder", "coinline", "sweet-sensi"]} />
+      <RelatedCaseStudies related={["pioneer", "coinline", "sweet-sensi"]} />
 
       {/* CTA */}
       <section className="bg-beast-black py-16 text-center">
