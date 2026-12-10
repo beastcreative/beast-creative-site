@@ -12,7 +12,7 @@ const caseStudies = [
   { name: "Williams: BTS",           href: "/work/williams-bts",     stat: "22,043"  },
   { name: "Williams: All-Stars",     href: "/work/williams-allstars",stat: "13,660"  },
   { name: "Williams Bowl",           href: "/work/williams-bowl",    stat: "6,020"   },
-  { name: "Sweet Sensi",             href: "/work/sweet-sensi",      stat: "500%+"   },
+  { name: "Sweet Sensi",             href: "/work/sweet-sensi",      stat: "566%"   },
   { name: "Coinline",                href: "/work/coinline",         stat: "Branding"},
   { name: "Pioneer",                 href: "/work/pioneer",          stat: "Web + SEO" },
 ];

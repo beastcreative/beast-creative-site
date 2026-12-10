@@ -94,7 +94,7 @@ const caseStudies = [
   {
     client: "Sweet Sensi",
     campaign: "CBD E-Commerce Growth",
-    heroStat: "500%+",
+    heroStat: "566%",
     heroStatLabel: "MRR growth",
     year: "2023-2024",
     categories: ["SEO", "Social Media", "E-Commerce"],

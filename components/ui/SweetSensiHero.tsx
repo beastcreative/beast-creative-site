@@ -75,7 +75,7 @@ export default function SweetSensiHero() {
             Case Study: Sweet Sensi · 2023 to 2024
           </p>
           <h1 className="hero-text-item text-display-hero font-display font-extrabold text-white mb-6 leading-tight">
-            500% MRR Growth.{" "}
+            566% MRR Growth.{" "}
             <span>
               In the Industry That Bans Most Ads.
             </span>
@@ -83,7 +83,7 @@ export default function SweetSensiHero() {
           <p className="hero-text-item text-body-lead text-gray-300">
             CBD brands couldn&apos;t run Google or Facebook ads. So Beast built an
             organic engine instead, and grew Sweet Sensi&apos;s monthly
-            recurring revenue by over 500%.
+            recurring revenue by 566%.
           </p>
         </div>
       </div>

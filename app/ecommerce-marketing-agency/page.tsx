@@ -30,7 +30,7 @@ const data: LandingData = {
     note: "Revenue/analytics dashboard + product imagery. ~1200×900. Shows acquisition → conversion → retention.",
   },
   proof: [
-    { value: 500, suffix: "%+", label: "MRR Growth", sublabel: "Sweet Sensi" },
+    { value: 566, suffix: "%", label: "MRR Growth", sublabel: "Sweet Sensi" },
     { value: 36581, label: "Emails Captured", sublabel: "on a $6K budget" },
     { value: 7.03, suffix: "%", decimals: 2, label: "CTR Achieved", sublabel: "vs 0.89% avg" },
     { value: 0.12, prefix: "$", decimals: 2, label: "Cost Per Click", sublabel: "vs $0.28 avg" },
@@ -68,7 +68,7 @@ const data: LandingData = {
     ],
   },
   cases: [
-    { client: "Sweet Sensi", result: "500%+", resultLabel: "MRR growth", proves: "An SEO and social engine cracked a restricted category and compounded monthly revenue.", href: "/work/sweet-sensi", image: "/assets/sweet-sensi-gummies.jpg" },
+    { client: "Sweet Sensi", result: "566%", resultLabel: "MRR growth", proves: "An SEO and social engine cracked a restricted category and compounded monthly revenue.", href: "/work/sweet-sensi", image: "/assets/sweet-sensi-gummies.jpg" },
     { client: "Sun-Bird Seasonings", result: "36,581", resultLabel: "emails on $6K", proves: "A demand and data-capture system built for a national Walmart rollout, not just a campaign.", href: "/work/sun-bird", image: "/assets/sunbird-ad-green.jpg" },
     { client: "Williams Foods", result: "22,043", resultLabel: "entries on $4K", proves: "Precision targeting and a low-friction mechanic beat the goal 2.2x at $0.18 CPC.", href: "/work/williams-bts", image: "/assets/williams-bts-hero.jpg" },
   ],

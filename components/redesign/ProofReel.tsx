@@ -30,7 +30,7 @@ const reel = [
     src: "/assets/sweet-sensi-gummies.jpg",
     cap: "Sweet Sensi · CBD Growth",
     stats: [
-      { v: "500%+", l: "MRR growth" },
+      { v: "566%", l: "MRR growth" },
       { v: "SEO", l: "+ social combo" },
     ],
   },

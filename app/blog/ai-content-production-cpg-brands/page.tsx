@@ -155,7 +155,7 @@ export default function AiContentProductionPost() {
 
               <h2 className="font-display text-3xl font-bold text-beast-black mb-4">The Sweet Sensi Result</h2>
               <p className="text-[#4A4A4A] leading-relaxed mb-4">
-                Sweet Sensi, a CBD e-commerce brand, engaged Beast for an integrated SEO + social media strategy that included an AI-assisted content pipeline. The result was 500%+ MRR growth and a 9.5% email CTR, against a 0.82% industry average.
+                Sweet Sensi, a CBD e-commerce brand, engaged Beast for an integrated SEO + social media strategy that included an AI-assisted content pipeline. The result was 566% MRR growth and a 9.5% email CTR, against a 0.82% industry average.
               </p>
               <p className="text-[#4A4A4A] leading-relaxed mb-8">
                 The compounding effect of consistent, high-quality content output across two channels simultaneously is what drove that number, not a single campaign or a single tactic.

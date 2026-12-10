@@ -104,7 +104,7 @@ export default function ContactPage() {
                     {[
                       "7.03% CTR (vs. 0.89% industry average)",
                       "36,581 consumer emails on a $6,000 budget",
-                      "500%+ MRR growth for e-commerce CPG clients",
+                      "566% MRR growth for e-commerce CPG clients",
                       "No pitch deck, just honest numbers",
                     ].map((item) => (
                       <li key={item} className="flex items-center gap-3 text-sm">

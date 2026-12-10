@@ -64,7 +64,7 @@ const homepageFaqs = [
   },
   {
     q: "What makes Beast Creative different from other San Antonio agencies?",
-    a: "We publish our results by name. No anonymous case studies, no inflated projections. Every number on our site is tied to a real client: 7.03% CTR, 36,581 entries, 500%+ MRR growth. We also run AI-assisted operations through our proprietary agent Segundo, which lets us move faster and cost less than traditional agencies.",
+    a: "We publish our results by name. No anonymous case studies, no inflated projections. Every number on our site is tied to a real client: 7.03% CTR, 36,581 entries, 566% MRR growth. We also run AI-assisted operations through our proprietary agent Segundo, which lets us move faster and cost less than traditional agencies.",
   },
   {
     q: "Do you work outside San Antonio?",
@@ -116,9 +116,9 @@ const caseStudies = [
   {
     client: "Sweet Sensi",
     campaign: "CBD E-Commerce Growth",
-    heroStat: "500%+",
+    heroStat: "566%",
     heroStatLabel: "MRR growth",
-    description: "SEO and social cracked the code on CBD marketing restrictions, and monthly revenue climbed 500%+.",
+    description: "SEO and social cracked the code on CBD marketing restrictions, and monthly revenue climbed 566%.",
     category: "SEO + Social",
     href: "/work/sweet-sensi",
     image: "/assets/sweet-sensi-gummies.jpg",
@@ -174,7 +174,7 @@ const process = [
 const heroStats = [
   { value: "36,581", label: "Emails / $6K" },
   { value: "7.03%", label: "CTR achieved" },
-  { value: "500%+", label: "MRR growth" },
+  { value: "566%", label: "MRR growth" },
 ];
 
 /* ── Small server helpers ─────────────────────────────────────────── */

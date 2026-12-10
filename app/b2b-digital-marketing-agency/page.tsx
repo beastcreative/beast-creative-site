@@ -33,7 +33,7 @@ const data: LandingData = {
     { value: 36581, label: "First-Party Leads", sublabel: "on a $6K budget" },
     { value: 7.03, suffix: "%", decimals: 2, label: "CTR Achieved", sublabel: "vs 0.89% avg" },
     { value: 0.12, prefix: "$", decimals: 2, label: "Cost Per Click", sublabel: "vs $0.28 avg" },
-    { value: 500, suffix: "%+", label: "Revenue Growth", sublabel: "Sweet Sensi" },
+    { value: 566, suffix: "%", label: "Revenue Growth", sublabel: "Sweet Sensi" },
   ],
   problem: {
     headingPre: "B2B Growth Gets Expensive When Your System Is",
@@ -69,7 +69,7 @@ const data: LandingData = {
   },
   cases: [
     { client: "TEKSBuilder", result: "1 Week", resultLabel: "idea to launched SaaS", proves: "Beast built and launched its own AI SaaS product and go-to-market in a week, then scaled it state by state.", href: "/work/teksbuilder", image: "/assets/teksbuilder-hero.jpg" },
-    { client: "Sweet Sensi", result: "500%+", resultLabel: "MRR growth", proves: "A durable growth engine, not a one-off campaign, built in a difficult category.", href: "/work/sweet-sensi", image: "/assets/sweet-sensi-gummies.jpg" },
+    { client: "Sweet Sensi", result: "566%", resultLabel: "MRR growth", proves: "A durable growth engine, not a one-off campaign, built in a difficult category.", href: "/work/sweet-sensi", image: "/assets/sweet-sensi-gummies.jpg" },
     { client: "Sun-Bird Seasonings", result: "36,581", resultLabel: "leads on $6K", proves: "A demand and first-party-data system built to prove real market demand.", href: "/work/sun-bird", image: "/assets/sunbird-ad-green.jpg" },
   ],
   faqs: [

@@ -11,15 +11,15 @@ import WorkFaq from "@/components/work/WorkFaq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://beastcreativeagency.com/work/sweet-sensi" },
-  title: "Sweet Sensi CBD E-Commerce | 500%+ MRR Growth",
+  title: "Sweet Sensi CBD E-Commerce | 566% MRR Growth",
   description:
-    "Beast Creative Agency grew Sweet Sensi's monthly recurring revenue by over 500% through a precision SEO and social media strategy in the highly regulated CBD industry, without relying on traditional paid advertising.",
+    "Beast Creative Agency grew Sweet Sensi's monthly recurring revenue by 566% through a precision SEO and social media strategy in the highly regulated CBD industry, without relying on traditional paid advertising.",
 };
 
 const faqs = [
   {
     "question": "How did Beast grow Sweet Sensi without paid ads?",
-    "answer": "Google won't run CBD ads, and Facebook and Instagram ban most direct CBD promotion. So Beast built an organic engine instead: SEO and social media run as one system, tested and tuned continuously. Sweet Sensi's monthly recurring revenue grew by over 500% (566%, in the client's words) across 2023 and 2024 with no paid ad dependency."
+    "answer": "Google won't run CBD ads, and Facebook and Instagram ban most direct CBD promotion. So Beast built an organic engine instead: SEO and social media run as one system, tested and tuned continuously. Sweet Sensi's monthly recurring revenue grew by 566% across 2023 and 2024 with no paid ad dependency."
   },
   {
     "question": "What SEO work did Beast do for Sweet Sensi?",
@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     "question": "What results did Sweet Sensi see?",
-    "answer": "Over 500% monthly recurring revenue growth (566%, per the client), a 9.5% email click rate against a 0.82% industry average, and $0 spent on paid ads. In the client's words, it was the most impactful marketing investment they had made."
+    "answer": "566% monthly recurring revenue growth, a 9.5% email click rate against a 0.82% industry average, and $0 spent on paid ads. In the client's words, it was the most impactful marketing investment they had made."
   }
 ];
 
@@ -213,7 +213,7 @@ export default function SweetSensiPage() {
 
               <AnimatedSection>
                 <p className="section-eyebrow text-beast-pink mb-2">The Results</p>
-                <h2 className="font-display text-3xl font-bold text-beast-black mb-4">Over 500% MRR Growth. In the Industry That Said It Couldn&apos;t Be Done With Ads.</h2>
+                <h2 className="font-display text-3xl font-bold text-beast-black mb-4">566% MRR Growth. In the Industry That Said It Couldn&apos;t Be Done With Ads.</h2>
                 <div className="overflow-hidden rounded-xl border border-gray-100 mb-6">
                   <table className="w-full text-sm">
 <caption className="sr-only">Sweet Sensi Performance Results</caption>
@@ -226,7 +226,7 @@ export default function SweetSensiPage() {
                     </thead>
                     <tbody>
                       {[
-                        { metric: "E-Commerce MRR Growth", result: "+500%+", benchmark: "—" },
+                        { metric: "E-Commerce MRR Growth", result: "+566%", benchmark: "—" },
                         { metric: "Email Click Rate", result: "9.5%", benchmark: "11.6x vs 0.82% avg" },
                         { metric: "Strategy", result: "SEO + Social", benchmark: "dual-channel compounding" },
                         { metric: "Paid Ad Dependency", result: "0%", benchmark: "built around organic" },
@@ -266,7 +266,7 @@ export default function SweetSensiPage() {
                     { label: "Years", value: "2023 to 2024" },
                     { label: "Challenge", value: "Growth without paid ads (CBD restrictions)" },
                     { label: "Services", value: "SEO, Technical SEO, Content, Social Media, A/B Testing, CRO" },
-                    { label: "Result", value: "500%+ MRR growth" },
+                    { label: "Result", value: "566% MRR growth" },
                   ].map((item) => (
                     <div key={item.label} className="flex justify-between py-3 border-b border-gray-100 last:border-0 gap-3">
                       <span className="text-sm text-white shrink-0">{item.label}</span>
