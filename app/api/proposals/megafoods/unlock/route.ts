@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { countWrong, tooManyWrong } from "@/lib/password-limit";
 import { MEGA_COOKIE, expectedToken, sha256Hex } from "@/lib/mega-gate";
 
 // Verifies the submitted password and, on success, sets the gate cookie.
@@ -8,7 +9,7 @@ export async function POST(req: Request) {
   const token = await expectedToken();
   const { origin } = new URL(req.url);
 
-  if (password && (await sha256Hex(password)) === token) {
+  if (!tooManyWrong(req, "megafoods") && password && (await sha256Hex(password)) === token) {
     const res = NextResponse.redirect(`${origin}/proposals/megafoods`, {
       status: 303,
     });
@@ -22,6 +23,7 @@ export async function POST(req: Request) {
     return res;
   }
 
+  countWrong(req, "megafoods");
   return NextResponse.redirect(
     `${origin}/proposals/megafoods-unlock?error=1`,
     { status: 303 },
